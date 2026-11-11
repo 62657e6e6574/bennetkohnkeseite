@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Bennet Kohnke — Personal Portfolio</title>
+  <meta name="description"
+        content="Die persönliche Website von Bennet Kohnke.">
+
+  <style>
+    :root {
+      --background: #f7f7f5;
+      --foreground: #171717;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      min-height: 100svh;
+      padding: clamp(20px, 4vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    header, footer {
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(64px, 12vw, 190px);
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: -0.075em;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      BENNET KOHNKE / PERSONAL ARCHIVE
+    </header>
+
+    <h1>
+      Hi.<br>
+      Ich bin<br>
+      Bennet.
+    </h1>
+
+    <footer>
+      <span>Eine Sammlung meiner Gedanken und Arbeiten.</span>
+      <span>© Bennet Kohnke</span>
+    </footer>
+  </main>
+</body>
+</html>
