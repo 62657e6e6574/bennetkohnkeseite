@@ -1,0 +1,71 @@
+name: R2 Medien
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/r2-medien.yml']
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        description: Aktion
+        options: [Pruefen, Hochladen]
+        default: Pruefen
+        required: true
+      source:
+        description: Quelldatei im Repository (nur beim Hochladen)
+        type: string
+      key:
+        description: Zielpfad im Bucket (nur beim Hochladen)
+        type: string
+permissions:
+  contents: read
+jobs:
+  media:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Datei aus dem Repository bereitstellen
+        if: inputs.action == 'Hochladen'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: R2-Zugriff testen und optional eine neue Datei hochladen
+        env:
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          BUCKET: ${{ secrets.R2_BUCKET_NAME || secrets.R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: 'true'
+          ACTION: ${{ inputs.action }}
+          SOURCE: ${{ inputs.source }}
+          KEY: ${{ inputs.key }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for var in ACCOUNT BUCKET AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+            if [[ -z "${!var}" ]]; then
+              echo "::error::Konfiguration fehlt für $var"
+              missing=1
+            fi
+          done
+          [[ "$missing" == 0 ]]
+          [[ "$ACCOUNT" =~ ^[a-fA-F0-9]{32}$ ]]
+          [[ "$BUCKET" =~ ^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$ ]]
+          r2() {
+            aws --endpoint-url "https://$ACCOUNT.r2.cloudflarestorage.com" s3api "$@"
+          }
+          r2 list-objects-v2 --bucket "$BUCKET" --max-keys 1 --no-paginate >/dev/null
+          echo "R2-Lesezugriff erfolgreich."
+          if [[ "$ACTION" == Hochladen ]]; then
+            [[ -n "$KEY" && "$KEY" != /* && "$KEY" != *..* ]]
+            [[ -n "$SOURCE" && "$SOURCE" != /* && "$SOURCE" != -* ]]
+            file=$(realpath -e -- "$SOURCE")
+            [[ -f "$file" && "$file" == "$GITHUB_WORKSPACE/"* && "$file" != "$GITHUB_WORKSPACE/.git/"* ]]
+            git --literal-pathspecs ls-files --error-unmatch -- "$SOURCE" >/dev/null
+            mime=$(file --brief --mime-type -- "$file")
+            case "$mime" in audio/*|video/*|image/jpeg|image/png|image/webp|image/gif|image/avif) ;; *) exit 1 ;; esac
+            r2 put-object --bucket "$BUCKET" --key "$KEY" --body "$file" --content-type "$mime" --if-none-match '*' >/dev/null
+            echo "Neue Mediendatei gespeichert."
+          fi
