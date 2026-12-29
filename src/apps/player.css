@@ -41,10 +41,11 @@
   border-radius:10px;box-shadow:0 1px #fff,inset 0 2px 3px #0006;background:repeating-linear-gradient(#333 0 2px,#777 2px 4px)}
 .deck:before {left:1.25%}
 .deck:after {right:1.25%}
-/* Width sets the disc size. Extra height reveals the lower half before centring it. */
+/* Give the rim a little of the extra height and use the rest to reveal the disc. */
 .well {--diameter:min(90cqw,720px);
   width:var(--diameter);aspect-ratio:1;position:absolute;left:50%;transform:translateX(-50%);
-  top:max(8px,calc((100cqh - var(--diameter))/2));border-radius:50%;
+  --clearance:clamp(6px,calc(8px + (100cqh - var(--diameter)/2 - 8px)*.09),24px);
+  top:max(var(--clearance),calc((100cqh - var(--diameter))/2));border-radius:50%;
   background:#bbb;border:2px solid #535456;
   box-shadow:0 0 0 2px #e2e3e4,0 0 0 4px #838482,0 1px 0 5px #fff9,0 3px 9px 3px #0006}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
@@ -115,7 +116,7 @@
 }
 .transport .loop svg {width:18px}
 .pickup {filter:drop-shadow(1px 2px 2px #0009)}
-.frame.full .well {--diameter:min(90cqw,calc(100cqh - 16px),720px)}
+.frame.full .well {--clearance:8px;--diameter:min(90cqw,calc(100cqh - 16px),720px)}
 .lcd time {flex:none;font-size:clamp(10px,2.6cqw,13px)}
 .lcd strong,[data-album],[data-album] span {text-transform:none}
 .track-title {flex:1;min-width:0;overflow:hidden;line-height:1.5;height:1.5em;text-align:left;
