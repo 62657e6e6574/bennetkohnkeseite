@@ -112,5 +112,6 @@
   {"version":"1.01.09","change":"Dezentere CD-Körnung, besonders auf dem Handy","digest":"17372e21697594988d151c846293a14f1d479bff3b7bba683fbd28781f0d364f"},
   {"version":"1.01.10","change":"Handyfenster, Dock, Uhr, 200 ms Haltezeit, CD-Ausschnitt, Drehhinweis und Lautstärkeregler","digest":"1dec84bef2fe322c913c14892aa2afc73b7d029b7cfdf4a3bfd306849416a42a"},
   {"version":"1.01.11","change":"Website aktualisiert","digest":"752e8cc92ebe9cbc04141bb036aac19a8c53fea1947424fdadfd176f3e306f23"},
-  {"version":"1.01.12","change":"Dynamischer Abstand zwischen CD und Bedienfeld auf Handy und Laptop","digest":"01f56caa56c82d226908037e59b73a91a0fe997faf4e2f895728058a43bccbc1"}
+  {"version":"1.01.12","change":"Dynamischer Abstand zwischen CD und Bedienfeld auf Handy und Laptop","digest":"01f56caa56c82d226908037e59b73a91a0fe997faf4e2f895728058a43bccbc1"},
+  {"version":"1.01.13","change":"Stärker mitwachsender CD-Abstand auf Handy und Laptop","digest":"f29fb04ed5d1391ae005e1546947c1db247b2d87876df718179c72cfb43554e7"}
 ]

@@ -44,7 +44,7 @@
 /* Give the rim a little of the extra height and use the rest to reveal the disc. */
 .well {--diameter:min(90cqw,720px);
   width:var(--diameter);aspect-ratio:1;position:absolute;left:50%;transform:translateX(-50%);
-  --clearance:clamp(6px,calc(8px + (100cqh - var(--diameter)/2 - 8px)*.09),24px);
+  --clearance:clamp(6px,calc(8px + (100cqh - var(--diameter)/2 - 8px)*0.30),64px);
   top:max(var(--clearance),calc((100cqh - var(--diameter))/2));border-radius:50%;
   background:#bbb;border:2px solid #535456;
   box-shadow:0 0 0 2px #e2e3e4,0 0 0 4px #838482,0 1px 0 5px #fff9,0 3px 9px 3px #0006}
