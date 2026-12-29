@@ -1,0 +1,109 @@
+import {mediaBase} from './mediaBase'
+import {useId,useLayoutEffect,useRef,useState} from 'react'
+import {useLocal} from '../useLocal'
+import {useLanguage} from '../i18n'
+import type {Recording} from './recordings'
+import './media.css'
+
+const clock=(time:number)=>Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')
+
+export function MediaPlayer({item,volume}:{item:Recording,volume:number}){
+  const {t}=useLanguage()
+  const ink=useId()
+  const audio=useRef<HTMLAudioElement>(null)
+  const wave=useRef<HTMLDivElement>(null)
+  const [level,setLevel]=useLocal('mediaVolume',60)
+  const [playing,setPlaying]=useState(false)
+  const [failed,setFailed]=useState(false)
+  const [time,tick]=useState(0)
+  const [duration,setDuration]=useState(0)
+  function play(){
+    const el=audio.current!
+    if(el.error)el.load()
+    setFailed(false)
+    void el.play().catch(e=>{if(e.name!=='AbortError'&&e.name!=='NotAllowedError')setFailed(true)})
+  }
+  useLayoutEffect(()=>{
+    const el=audio.current!
+    el.volume=volume*level/10000
+    el.muted=!volume||!level
+  },[volume,level])
+  useLayoutEffect(()=>{
+    const el=audio.current!
+    play()
+    return ()=>el.pause()
+  },[])
+  // The audio clock drives the fill and the playhead together, independently of timeupdate.
+  useLayoutEffect(()=>{
+    const el=audio.current!
+    const stops=wave.current?.querySelectorAll('stop')
+    let frame=0
+    const paint=()=>{
+      const ratio=el.duration>0?el.currentTime/el.duration:0
+      const pos=Math.min(1,ratio)*100+'%'
+      wave.current?.style.setProperty('--position',pos)
+      stops?.forEach(stop=>stop.setAttribute('offset',pos))
+      if(!el.paused)frame=requestAnimationFrame(paint)
+    }
+    const sync=()=>{cancelAnimationFrame(frame);paint()}
+    const events=['playing','pause','seeking','seeked','ended','loadedmetadata']
+    events.forEach(event=>el.addEventListener(event,sync))
+    sync()
+    return ()=>{
+      cancelAnimationFrame(frame)
+      events.forEach(event=>el.removeEventListener(event,sync))
+    }
+  },[failed])
+  function seek(seconds:number){
+    const el=audio.current!
+    el.currentTime=Math.max(0,Math.min(duration,seconds))
+    tick(el.currentTime)
+  }
+  function jump(step:number){
+    const label=t(step<0?'5 Sekunden zurück':'5 Sekunden vor')
+    return <button className={step<0?'rewind':'forward'} disabled={!duration} title={label} aria-label={label}
+      onClick={()=>seek(audio.current!.currentTime+step)}>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path transform={step<0?'translate(32 0) scale(-1 1)':undefined} fill="currentColor" d="M22 5A13 13 0 1 0 29 17H26A10 10 0 1 1 20 8L16 12H26V1Z"/>
+        <text x="16" y="22" textAnchor="middle" fill="currentColor" fontWeight="bold" fontSize="14">5</text>
+      </svg>
+    </button>
+  }
+  return <div className="recorder">
+    <audio ref={audio} data-recording="" preload="auto" src={mediaBase+item.file}
+      onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)}
+      onTimeUpdate={e=>tick(e.currentTarget.currentTime)}
+      onDurationChange={e=>{const d=e.currentTarget.duration;setDuration(Number.isFinite(d)?d:0)}}/>
+    <div className="record-panel">
+      <div className="record-lcd">
+        <div><strong data-long={item.title.length>22}>{item.title}</strong><time>{item.date}</time></div>
+        {failed?<span role="alert">{t('Wiedergabe fehlgeschlagen')}</span>:<div className="record-wave" ref={wave}>
+          <svg viewBox="0 0 110 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id={ink} x1="0" x2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#156aa6"/><stop offset="0" stopColor="#678495"/>
+            </linearGradient></defs>
+            <g fill={'url(#'+ink+')'}>{item.peaks.map((peak,i)=><rect key={i} x={i} width=".69" y={50-peak/2} height={peak} rx=".28"/>)}</g>
+          </svg>
+          <i className="playhead" aria-hidden="true"/>
+          <input type="range" min="0" max={duration} step="0.01" disabled={!duration} value={time}
+            aria-label={t('Position')} aria-valuetext={clock(time)} onChange={e=>seek(+e.target.value)}/>
+        </div>}
+      </div>
+      <div className="record-keys">
+        <output>{clock(time)} / {duration?clock(duration):'–:––'}</output>
+        {jump(-5)}
+        <button className="listen" aria-label={t(playing?'Pause':'Start')} onClick={()=>playing?audio.current!.pause():play()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={playing?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3v18l15-9z'}/></svg>
+        </button>
+        {jump(5)}
+        <label><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 9h4l6-5v16l-6-5H1z"/>
+          <path fill="none" stroke="currentColor" strokeWidth="2" d="M14 8q4 4 0 8M17 5q7 7 0 14"/></svg>
+          <span className="record-volume">
+            <i style={{width:level+'%'}}/>
+            <input type="range" aria-label={t('Lautstärke')} value={level} onChange={e=>setLevel(+e.target.value)}/>
+          </span>
+        </label>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,115 @@
+.content {font-size:12px}
+.content :is(.tools,.list,.prefs,article) button,.prefs button {
+  background:linear-gradient(#fff,#e2e2e2 55%,#fafafa);border:1px solid #929292;
+  border-radius:5px;box-shadow:0 1px #fffa;padding:3px 10px;color:#222;text-shadow:0 1px white
+}
+.content button:not(:disabled):active {filter:brightness(.85)}
+.tools {gap:5px;min-height:36px;padding:5px 11px;background:linear-gradient(#e7e7e7,#bcbcbc);flex:none}
+.tools input {margin-left:auto;width:45%;border-radius:20px;border:1px solid #999;box-shadow:inset 0 1px 3px #0003;padding:3px 10px}
+footer {justify-content:center;padding:3px;font-size:11px;border-top:1px solid #999;border-bottom:0}
+.files,.notes,.calendar {height:100%;display:flex;flex-direction:column}
+.split {display:flex;flex:1;min-height:0;background:white}
+aside {flex:none;width:28%;min-width:96px;padding:9px 0;border-right:1px solid #adb3bb;background:linear-gradient(#e7ebf0,#c8d4e2);overflow:auto}
+aside small {display:block;font-weight:bold;color:#606e7e;margin:3px 8px 5px;text-shadow:0 1px white}
+aside button {display:block;width:100%;text-align:left;padding:5px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside button[aria-pressed=true]{background:linear-gradient(#85a9d4,#486fa2);box-shadow:inset 0 1px #607da6;color:white;text-shadow:0 1px #0006;font-weight:bold}
+.grid {display:flex;align-content:start;flex-wrap:wrap;padding:12px;overflow:auto}
+.grid button {width:106px;height:87px;display:grid;justify-items:center;align-content:center}
+.grid svg {width:52px;height:52px}
+.grid span {padding:2px;border-radius:4px;font-size:11px;max-width:106px}
+.grid button:focus span {background:#386ad4;color:white}
+.list {flex:1;min-width:0;overflow:auto}
+.list div {display:flex;align-items:center;justify-content:space-between;padding:6px 12px}
+.list div:nth-child(odd){background:#edf3fc}
+.list span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list p {text-align:center;color:#777;margin-top:45px}
+.notes .tools,.calendar .tools {background:linear-gradient(#985635,#56341f);border-block:1px dashed #efc390;color:white;text-shadow:0 -1px #000}
+.notes textarea {
+  flex:1;min-width:0;border:none;resize:none;outline:none;padding:11px 12px 10px 26px;
+  background:linear-gradient(90deg,transparent 18px,#de8e75 18px 19px,transparent 19px),
+    repeating-linear-gradient(#fff5bc 0 23px,#b4bdac 23px 24px) 0 8px local;
+  font:16px/24px "Noteworthy","Marker Felt",Georgia,serif;user-select:text
+}
+.notes aside {background:#f7efd3}
+.prefs {padding:12px 25px;background:repeating-linear-gradient(#eee 0 1px,#ebebeb 1px 3px);min-height:100%}
+.prefs label {display:flex;align-items:center;gap:7px;margin:14px 0}
+.book {display:flex;height:100%;border:8px solid #60331b;border-radius:5px;background:#fff8e5;box-shadow:inset 0 0 14px #a78352}
+.book aside {width:35%;background:linear-gradient(90deg,#fbefd4 80%,#c6af90)}
+.book article {padding:6%;flex:1;overflow:auto;box-shadow:inset 6px 0 10px #68412144}
+.book article b {display:inline-block;font:24px Georgia;padding:11px;background:linear-gradient(#adc1cc,#617b8e);color:white;border:3px solid white;box-shadow:0 1px 4px #0005}
+.book h2 {margin:10px 0}
+.calendar b{margin-left:auto}
+.days {flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:22px repeat(6,1fr);background:white}
+.days strong {text-align:center;padding:4px;background:#efede9}
+.days button {border:solid #ccc;border-width:1px 1px 0 0;text-align:right;padding:3px 7px;display:flex;justify-content:flex-end}
+.days .muted {color:#aaa;background:#f6f6f6}
+.days [aria-pressed=true] {background:linear-gradient(#92bffa,#467dc6);color:white;font-weight:bold}
+.book,.book button {text-transform:lowercase}
+.grid img,.grid svg {display:block;object-fit:contain;width:52px;height:52px;max-width:100%;max-height:100%;margin:auto}
+.grid button {width:120px;height:94px}
+.grid span {max-width:117px;overflow-wrap:anywhere}
+.prefs {padding:14px 20px;display:grid;align-content:start;gap:13px;color:#292929;text-shadow:0 1px white}
+.prefs fieldset {margin:0;padding:6px 13px 10px;border:1px solid #b5b5b5;border-radius:5px;box-shadow:inset 0 1px #fff,0 1px #fff;min-width:0}
+.prefs legend {padding:0 5px;font-weight:bold}
+.prefs label {margin:6px 0;min-height:20px;gap:6px}
+.prefs label span {width:30%;text-align:right;padding-right:6px}
+.prefs input[type=checkbox] {margin:0 0 0 calc(30% + 6px)}
+.prefs input[type=range] {flex:1;min-width:40px;accent-color:#4485d6}
+.prefs output {min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.prefs select {width:55%;font:inherit;padding:3px;border:1px solid #999;background:linear-gradient(white,#ddd);border-radius:5px}
+.prefs {grid-template-columns:minmax(0,1fr)}
+.prefs>button {grid-column:1/-1;justify-self:stretch;min-height:34px;white-space:normal}
+.speaker {width:19px;flex:none}
+@media(max-height:470px){
+ .prefs {padding:5px 10px;gap:5px}
+ .prefs label {margin:2px 0}
+ .prefs fieldset {padding:2px 9px 4px}
+}
+.cursor-picker {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.cursor-picker select {flex:1;min-width:90px;width:auto}
+.cursor-picker a {
+  display:inline-flex;align-items:center;gap:5px;color:#222;text-decoration:none;
+  padding:4px 9px;border:1px solid #999;border-radius:5px;
+  background:linear-gradient(#fff,#e2e2e2 55%,#fafafa);box-shadow:0 1px #fff9
+}
+.cursor-picker a:active {filter:brightness(.85)}
+
+.preferences {height:100%;display:flex;container-type:inline-size;background:repeating-linear-gradient(#eee 0 1px,#ebebeb 1px 3px)}
+.preferences aside {width:25%;min-width:108px;max-width:165px}
+.preferences aside button {display:flex;align-items:center;gap:7px;padding:6px 10px;white-space:normal;overflow-wrap:anywhere}
+.preferences aside svg {flex:none;color:#627e99;filter:drop-shadow(0 1px #fff9)}
+.preferences aside [aria-pressed=true] svg {color:white;filter:drop-shadow(0 1px #0003)}
+.preferences .prefs,.imprint {flex:1;min-width:0;overflow:auto;overscroll-behavior:contain}
+.preferences .prefs {gap:10px;padding:13px 16px;background:none}
+.preferences .prefs label select {width:100%}
+.imprint {display:flex;flex-direction:column;padding:clamp(12px,3.5cqw,32px);line-height:1.48;user-select:text;overflow-wrap:anywhere}
+.imprint article {width:min(100%,64ch);margin:0 auto 12px}
+.imprint h2 {font-size:1em;margin:1.35em 0 .3em}
+.imprint h2:first-child {margin-top:0}
+.imprint p {margin:0 0 .8em}
+.imprint a {color:#28558c}
+.imprint em {margin-top:auto;align-self:flex-end;color:#595959;text-shadow:0 1px white;font-variant-numeric:tabular-nums}
+.frame.full .preferences aside {max-width:220px}
+.frame.full .prefs {width:100%;max-width:650px;margin-inline:auto}
+.frame.full .imprint {font-size:clamp(12px,1.2vw,15px)}
+.frame.full :is(.files,.notes,.book) aside {max-width:280px}
+@container (max-width:490px){
+ .preferences aside button {padding-inline:6px;gap:4px}
+ .preferences .prefs {padding:8px}
+ .prefs label {flex-wrap:wrap}
+ .prefs label span {width:100%;text-align:left}
+ .prefs input[type=checkbox] {margin:0}
+ .prefs fieldset {padding-inline:7px}
+}
+@media(max-height:470px){
+ .preferences .prefs {padding:3px 10px;gap:3px}
+ .preferences .prefs fieldset {padding-block:1px 2px}
+ .preferences .prefs label {margin:1px 0}
+}
+.confirm form {display:flex;gap:7px;justify-content:flex-end;padding:0 12px 14px}
+.confirm::backdrop {background:#0002}
+.list span {flex:1}
+.list div {gap:5px;flex-wrap:wrap}
+.files .tools {flex-wrap:wrap}
+.files .tools input {min-width:65px;flex:1;max-width:45%}
+.files button:disabled {opacity:.5}

@@ -1,0 +1,625 @@
+{
+  "ctrlz.mp3": {
+    "lufs": -9.7,
+    "appleId": 6843571736,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix",
+      "Alessandro Pellicioli – Mastering",
+      "pvki – Produktion"
+    ]
+  },
+  "einjungeundderwinddemo.wav": {
+    "lufs": -9.2,
+    "appleId": 6843561532,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "camou-2026-01.wav": {
+    "lufs": -8.8,
+    "appleId": 6836249528,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Angelo Imani – Produktion",
+      "Harry Redfern – Produktion"
+    ]
+  },
+  "camou-2026-02.wav": {
+    "lufs": -5.7,
+    "appleId": 6836249529,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Ilya Sergeevich – Produktion"
+    ]
+  },
+  "camou-2026-03.wav": {
+    "lufs": -7.9,
+    "appleId": 6836249530,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Elijah Garrison – Produktion"
+    ]
+  },
+  "camou-2026-04.wav": {
+    "lufs": -7.3,
+    "appleId": 6836249531,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Andrés Tovar – Produktion",
+      "ncr 44 – Produktion"
+    ]
+  },
+  "camou-2026-05.wav": {
+    "lufs": -7.8,
+    "appleId": 6836249923,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "broke bwoy – Produktion"
+    ]
+  },
+  "camou-2026-06.wav": {
+    "lufs": -7.5,
+    "appleId": 6836249924,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Wixxy Vir – Produktion",
+      "oli erikson – Produktion"
+    ]
+  },
+  "camou-2026-07.wav": {
+    "lufs": -2.5,
+    "appleId": 6836249926,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "wings xrra – Produktion"
+    ]
+  },
+  "camou-2026-08.wav": {
+    "lufs": -9.0,
+    "appleId": 6836249927,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Kyle Carigo – Produktion"
+    ]
+  },
+  "emblem-2026.mp3": {
+    "lufs": -13.6,
+    "appleId": 6809320447,
+    "credits": [
+      "Alessandro Pellicioli – Stimme, Songwriting, Mix, Mastering",
+      "Bennet Kohnke – Stimme, Songwriting, Postproduktion",
+      "Sapjer – Produktion"
+    ]
+  },
+  "gespalten-2026-01.wav": {
+    "lufs": -10.0,
+    "appleId": 6798521562,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "tiresss – Produktion"
+    ]
+  },
+  "gespalten-2026-02.wav": {
+    "lufs": -10.7,
+    "appleId": 6798521563,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "nihil – Produktion"
+    ]
+  },
+  "gespalten-2026-03.wav": {
+    "lufs": -11.7,
+    "appleId": 6798521564,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "gespalten-2026-04.wav": {
+    "lufs": -10.1,
+    "appleId": 6798521565,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "nihil – Produktion"
+    ]
+  },
+  "gespalten-2026-05.wav": {
+    "lufs": -11.7,
+    "appleId": 6798521566,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Michael Harrison – Produktion"
+    ]
+  },
+  "gespalten-2026-06.wav": {
+    "lufs": -12.1,
+    "appleId": 6798521567,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "gespalten-2026-07.wav": {
+    "lufs": -12.9,
+    "appleId": 6798521568,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "gespalten-2026-08.wav": {
+    "lufs": -10.5,
+    "appleId": 6798521569,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "gespalten-2026-09.wav": {
+    "lufs": -9.3,
+    "appleId": 6798521571,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "gespalten-2026-10.wav": {
+    "lufs": -17.4,
+    "appleId": 6798521572,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "rittergeraeusche-2026.wav": {
+    "lufs": -24.5,
+    "appleId": null,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "doppel-socken-2026-01.mp3": {
+    "lufs": -7.7,
+    "appleId": 1875326948,
+    "credits": [
+      "Marcel Palme – Stimme, Songwriting",
+      "Bennet Kohnke – Stimme, Songwriting, Postproduktion",
+      "iluvluke – Produktion"
+    ]
+  },
+  "doppel-socken-2026-02.mp3": {
+    "lufs": -10.8,
+    "appleId": 1875326950,
+    "credits": [
+      "Marcel Palme – Stimme, Songwriting",
+      "Bennet Kohnke – Stimme, Songwriting, Postproduktion",
+      "neverforever – Produktion"
+    ]
+  },
+  "dreiviertel-2026.wav": {
+    "lufs": -9.9,
+    "appleId": 1884502543,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Michael Harrison – Produktion"
+    ]
+  },
+  "drei-2026-01.wav": {
+    "lufs": -9.9,
+    "appleId": 1884577417,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "drei-2026-02.wav": {
+    "lufs": -8.8,
+    "appleId": 1884577419,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "drei-2026-03.wav": {
+    "lufs": -9.5,
+    "appleId": 1884577421,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "sterne-still-2025.mp3": {
+    "lufs": -9.2,
+    "appleId": 1835694161,
+    "credits": [
+      "Philipp Sotbarn – Stimme, Songwriting, Konzept, Mix, Mastering",
+      "Bennet Kohnke – Stimme, Songwriting, Postproduktion",
+      "Michael Harrison – Produktion"
+    ]
+  },
+  "traeum-ich-2025-01.wav": {
+    "lufs": -9.3,
+    "appleId": 1884490942,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "neverforever – Produktion"
+    ]
+  },
+  "traeum-ich-2025-02.wav": {
+    "lufs": -11.5,
+    "appleId": 1884490943,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "traeum-ich-2025-03.wav": {
+    "lufs": -15.0,
+    "appleId": 1884490944,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "traeum-ich-2025-04.wav": {
+    "lufs": -8.0,
+    "appleId": 1884490945,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "traeum-ich-2025-05.wav": {
+    "lufs": -9.7,
+    "appleId": 1884490946,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "traeum-ich-2025-06.wav": {
+    "lufs": -10.4,
+    "appleId": 1884490947,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "neverforever – Produktion"
+    ]
+  },
+  "traeum-ich-2025-07.wav": {
+    "lufs": -9.5,
+    "appleId": 1884490948,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "traeum-ich-2025-08.wav": {
+    "lufs": -12.5,
+    "appleId": 1884491099,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "traeum-ich-2025-09.wav": {
+    "lufs": -10.7,
+    "appleId": 1884491100,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "traeum-ich-2025-10.wav": {
+    "lufs": -12.5,
+    "appleId": 1884491101,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "traeum-ich-2025-11.wav": {
+    "lufs": -12.4,
+    "appleId": 1884491102,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "traeum-ich-2025-12.wav": {
+    "lufs": -10.7,
+    "appleId": 1884491103,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "traeum-ich-2025-13.wav": {
+    "lufs": -9.7,
+    "appleId": 1884491104,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Michael Harrison – Produktion"
+    ]
+  },
+  "mani-matter-2025.mp3": {
+    "lufs": -16.4,
+    "appleId": 1824490426,
+    "credits": [
+      "Marcel Palme – Stimme, Songwriting, Konzept",
+      "Bennet Kohnke – Stimme, Songwriting, Mix, Mastering",
+      "neverforever – Produktion"
+    ]
+  },
+  "traeume-bruecken-zaeune-2025.mp3": {
+    "lufs": -8.1,
+    "appleId": 1803617123,
+    "credits": [
+      "Philipp Sotbarn – Stimme, Songwriting, Konzept, Mix, Mastering",
+      "Bennet Kohnke – Stimme, Songwriting, Konzept",
+      "Xmichaelwarren – Produktion"
+    ]
+  },
+  "hundert-grad-k1tty-remix-2025.mp3": {
+    "lufs": -12.5,
+    "appleId": 1828091078,
+    "credits": [
+      "k1tty – Konzept, Produktion",
+      "Bennet Kohnke – Stimme, Songwriting"
+    ]
+  },
+  "laut-nachgedacht-2024-01.wav": {
+    "lufs": -12.2,
+    "appleId": 1885065996,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "laut-nachgedacht-2024-02.wav": {
+    "lufs": -8.2,
+    "appleId": 1885065997,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Sophie Lou Meyer – Songwriting"
+    ]
+  },
+  "laut-nachgedacht-2024-03.wav": {
+    "lufs": -11.3,
+    "appleId": 1885065998,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Daniel Lupp – Songwriting, Konzept, Mix"
+    ]
+  },
+  "laut-nachgedacht-2024-04.wav": {
+    "lufs": -9.2,
+    "appleId": 1885065999,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "laut-nachgedacht-2024-05.wav": {
+    "lufs": -11.3,
+    "appleId": 1885066000,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Philipp Sotbarn – Stimme, Songwriting, Konzept",
+      "Michael Harrison – Produktion"
+    ]
+  },
+  "laut-nachgedacht-2024-06.wav": {
+    "lufs": -9.6,
+    "appleId": 1885066001,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "laut-nachgedacht-2024-07.wav": {
+    "lufs": -7.8,
+    "appleId": 1885066002,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "laut-nachgedacht-2024-08.wav": {
+    "lufs": -13.1,
+    "appleId": 1885066003,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Marcel Palme – Stimme, Songwriting, Konzept"
+    ]
+  },
+  "laut-nachgedacht-2024-09.wav": {
+    "lufs": -8.6,
+    "appleId": 1885066004,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "laut-nachgedacht-2024-10.wav": {
+    "lufs": -8.5,
+    "appleId": 1885066005,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering, Komposition"
+    ]
+  },
+  "laut-nachgedacht-2024-11.wav": {
+    "lufs": -14.9,
+    "appleId": 1885066006,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Sophia Ashby – Produktion",
+      "pullmystrings – Produktion"
+    ]
+  },
+  "laut-nachgedacht-2024-12.wav": {
+    "lufs": -7.9,
+    "appleId": 1885066007,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "laut-nachgedacht-2024-13.wav": {
+    "lufs": -5.9,
+    "appleId": 1885066008,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "diese-welt-sie-beisst-2024.mp3": {
+    "lufs": -14.1,
+    "appleId": null,
+    "credits": [
+      "Marcel Palme – Stimme, Songwriting, Konzept",
+      "Bennet Kohnke – Stimme, Songwriting"
+    ]
+  },
+  "ohne-waffe-2024.wav": {
+    "lufs": -10.0,
+    "appleId": 1884497211,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "was-wir-moechten-2024.wav": {
+    "lufs": -10.9,
+    "appleId": 1884556132,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "kein-phone-2024-01.wav": {
+    "lufs": -13.9,
+    "appleId": 1884556271,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "kein-phone-2024-02.wav": {
+    "lufs": -13.7,
+    "appleId": 1884556272,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "aschenbecher-2024.mp3": {
+    "lufs": -15.4,
+    "appleId": null,
+    "credits": [
+      "Mauricio Delvaille – Stimme, Songwriting, Konzept",
+      "Bennet Kohnke – Stimme, Songwriting"
+    ]
+  },
+  "bleibt-fuer-ewich-2024.wav": {
+    "lufs": -10.2,
+    "appleId": 6771721330,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "greyblue-2024.mp3": {
+    "lufs": -11.1,
+    "appleId": 1738839198,
+    "credits": [
+      "Maxi Nagl – Konzept, Produktion, Mix, Mastering",
+      "Bennet Kohnke – Stimme, Songwriting"
+    ]
+  },
+  "unsere-ferne-2024.wav": {
+    "lufs": -11.2,
+    "appleId": 1884810940,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Mikhail DeJarlais – Produktion"
+    ]
+  },
+  "februar-2024-01.wav": {
+    "lufs": -13.8,
+    "appleId": 6770842024,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "februar-2024-02.wav": {
+    "lufs": -10.6,
+    "appleId": 6770842025,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "februar-2024-03.wav": {
+    "lufs": -11.2,
+    "appleId": 6770842026,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "gesund-krank-2023.wav": {
+    "lufs": -9.5,
+    "appleId": 1884981631,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion",
+      "Maxi Nagl – Mix, Mastering"
+    ]
+  },
+  "zwei-stunden-2023.wav": {
+    "lufs": -10.2,
+    "appleId": 1886325309,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion",
+      "Benjamin Klien – Stimme, Songwriting",
+      "Robin Paschmanns – Produktion",
+      "Maxi Nagl – Mix, Mastering"
+    ]
+  },
+  "fast-wie-lego-baun-2023.wav": {
+    "lufs": -14.0,
+    "appleId": 1884556178,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "diese-welt-2023-01.wav": {
+    "lufs": -12.2,
+    "appleId": 1884471939,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "sushiwau – Produktion"
+    ]
+  },
+  "diese-welt-2023-02.wav": {
+    "lufs": -12.1,
+    "appleId": 1884471940,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "sushiwau – Produktion"
+    ]
+  },
+  "cannabinoid-zigarette-2023.wav": {
+    "lufs": -11.6,
+    "appleId": 6770849885,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering"
+    ]
+  },
+  "sali-2023-01.wav": {
+    "lufs": -12.1,
+    "appleId": 6770839590,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Barré – Produktion"
+    ]
+  },
+  "sali-2023-02.wav": {
+    "lufs": -11.9,
+    "appleId": 6770839591,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "Barré – Produktion"
+    ]
+  },
+  "nichts-koenner-2023.mp3": {
+    "lufs": -14.0,
+    "appleId": null,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "sushiwau – Produktion"
+    ]
+  },
+  "sag-mir-2023.mp3": {
+    "lufs": -18.9,
+    "appleId": null,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "sushiwau – Produktion"
+    ]
+  },
+  "schonmal-ueberlegt-2023.mp3": {
+    "lufs": -16.7,
+    "appleId": null,
+    "credits": [
+      "Bennet Kohnke – Stimme, Songwriting, Konzept, Postproduktion, Mix, Mastering",
+      "sushiwau – Produktion"
+    ]
+  }
+}

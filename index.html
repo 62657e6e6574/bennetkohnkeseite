@@ -1,83 +1,74 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#fff">
+    <title>bennetkohnke.com</title>
+  </head>
+  <body style="margin:0;background:#fff">
 
-  <title>Bennet Kohnke — Personal Portfolio</title>
-  <meta name="description"
-        content="Die persönliche Website von Bennet Kohnke.">
-
-  <style>
-    :root {
-      --background: #f7f7f5;
-      --foreground: #171717;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--foreground);
-      font-family: -apple-system, BlinkMacSystemFont,
-                   "Segoe UI", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    main {
-      min-height: 100svh;
-      padding: clamp(20px, 4vw, 56px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    header, footer {
-      font-size: 12px;
-      letter-spacing: 0.02em;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(64px, 12vw, 190px);
-      font-weight: 400;
-      line-height: 0.9;
-      letter-spacing: -0.075em;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-  </style>
-</head>
-
-<body>
-  <main>
-    <header>
-      BENNET KOHNKE / PERSONAL ARCHIVE
-    </header>
-
-    <h1>
-      Hi.<br>
-      Ich bin<br>
-      Bennet.
-    </h1>
-
-    <footer>
-      <span>Eine Sammlung meiner Gedanken und Arbeiten.</span>
-      <span>© Bennet Kohnke</span>
-    </footer>
-  </main>
-</body>
+    <style>
+      #boot { position: fixed; inset: 0; z-index: 1000; background: white; color: black;
+        display: grid; place-items: center; font: 13px -apple-system, BlinkMacSystemFont, sans-serif; }
+      #track { position: relative; width: min(240px, 72vw); height: 6px; border-radius: 12px; background: #dedede; }
+      #track span { display: block; height: 100%; background: #000; border-radius: inherit;
+        transform: scaleX(0); transform-origin: left; }
+      #track p { position: absolute; width: 100%; text-align: center; top: 18px; margin: 0; }
+      #sound-gate { text-align:center; background:white; border:0; padding:0; overflow:visible;
+        font:14px -apple-system, BlinkMacSystemFont, sans-serif; color:#171717 }
+      #sound-gate::backdrop { background:white }
+      #sound-gate p { position:absolute; width:240px; left:50%; transform:translateX(-50%); margin:53px 0 }
+      #sound-gate .paper {
+        position:absolute; width:42px; height:42px; left:calc(100% - 23px); top:15px;
+        transform:rotate(10deg); transform-origin:20% 10%; color:#ce391e;
+        filter:drop-shadow(1px 2px 1.4px #51381438);
+        cursor:pointer;
+      }
+      .paper:before,.paper:after {content:"";position:absolute;inset:0}
+      .paper:before {
+        background:linear-gradient(178deg,#fff9a9,#fff6a3 18%,#faf090 22%,#fff8a2 60%,#fffbbf 94%,#f4e994);
+        clip-path:polygon(0 0,100% 1%,99% 93%,96% 98%,42% 100%,1% 97%);
+      }
+      .paper:after {
+        background:linear-gradient(141deg,#92852f55,#fffcc8 49%,#fffddb 63%,#c7ac5480);
+        clip-path:polygon(89% 98%,99% 87%,99% 93%,96% 98%);
+      }
+      .paper .ink {position:absolute;inset:0;width:100%;height:100%;filter:url(#grain)}
+      .ink text {font:bold 25px "Bradley Hand","Marker Felt",cursive}
+      #sound-gate button { background:#161616; color:white; border:0; outline:none; border-radius:20px; padding:12px 40px;
+        cursor:pointer; font:inherit }
+      #sound-gate button:focus-visible { outline:none }
+    </style>
+    <dialog id="sound-gate" aria-labelledby="start-button">
+      <button id="start-button" aria-describedby="sound-message"></button>
+      <p id="sound-message" role="status"></p>
+      <span class="paper" aria-hidden="true">
+      <svg class="ink" viewBox="0 0 156 124" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <defs><filter id="grain" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="2" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+        </filter></defs>
+        <g class="lettering" transform="translate(15 67) rotate(-7 60 12) scale(1.08)" stroke-width="4.2">
+          <path d="M14 13C8 5 0 19 5 23Q10 26 14 15M15 2Q12 17 15 24"/>
+          <path d="M21 11L22 24Q23 9 30 11"/>
+          <path d="M35 11Q32 25 38 24Q43 24 46 11L46 23M36 5l.2 -1M44 5l.3 -1"/>
+          <path d="M61 13C56 7 48 18 53 23Q56 26 63 21"/>
+          <path d="M68 2Q66 15 68 24M78 10L68 18Q74 20 80 25"/>
+          <path d="M84 18C100 17 92 6 86 13S85 29 96 21"/>
+          <path d="M101 11L102 24C104 12 112 5 113 16Q113 23 116 23"/>
+        </g>
+        <text x="78" y="88" text-anchor="middle" transform="rotate(-7 78 81)" stroke="none" fill="currentColor"></text>
+        <path stroke-width="3.5" d="M76 42C66 47 47 39 48 28C49 15 66 22 58 32C51 41 35 28 20 25"/>
+        <path stroke-width="3.7" d="M31 36Q26 30 18 25Q25 21 33 19"/>
+      </svg>
+      </span>
+    </dialog>
+    <script type="module" src="/src/audio.ts"></script>
+    <div id="boot" role="status">
+      <div id="track"><span></span><p>bennet kohnke wird heruntergeladen...</p></div>
+    </div>
+    <div id="root" inert></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

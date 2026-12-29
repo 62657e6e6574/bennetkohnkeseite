@@ -1,0 +1,114 @@
+.chess {
+  --white-square:#eeedeb;--black-square:#918e8c;
+  --wear:url('/chess/oak.jpg');
+  height:100%;display:flex;min-width:0;container-type:size;background:#96694b;
+  font:12px 'Lucida Grande',Arial,sans-serif}
+.tabletop {display:grid;place-items:center;flex:1;min-width:0;container-type:size;overflow:hidden;
+  background:radial-gradient(ellipse at 45% 45%, #b58a623b 42%,#683c245c),var(--wear) 45% center/cover;
+  box-shadow:inset 0 0 18px #37180291}
+.board {width:min(90cqw,97cqh);aspect-ratio:1;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);position:relative;container-type:inline-size;
+  /* Perspective distance is four board widths. Offset the projected centre. */
+  transform:translateY(-2.77%) perspective(min(360cqw,388cqh)) rotateX(31deg);border:1px solid #b9b6b3;border-radius:3px;
+  box-shadow:0 0 0 1px #544e49,0 3px 0 #676361,0 4px 0 #383431,2px 9px 12px #25140591;touch-action:none}
+.board button {display:grid;position:relative;place-items:center;background:var(--white-square);box-shadow:inset 0 1px #fff2}
+.board button[data-dark=true] {background:var(--black-square)}
+/* A neutral grain layer across the squares, below the pieces. */
+.board::after {content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,#fff2,transparent 43%,#0002),url('/chess/grain.png') center/100% 100%;
+  mix-blend-mode:overlay;filter:contrast(1.8);opacity:.16}
+/* An active filter on a square traps its piece below the next row. */
+.content .board button[data-square]:active {filter:none}
+.board button[data-last=true] {box-shadow:inset 0 0 0 10cqw #e6b45375}
+.board button[aria-pressed=true] {box-shadow:inset 0 0 0 .55cqw #ffefb4,inset 0 0 0 10cqw #e4b04ca8}
+.board button[data-check=true] {background:radial-gradient(#ffb395,#ac3025)}
+.board span {position:absolute;width:86%;height:150%;pointer-events:none;z-index:1;filter:drop-shadow(1px 2px 1.3px #24100688)}
+.board span img {display:block;width:100%;height:auto;aspect-ratio:2/3;transform:scaleY(1.163);transform-origin:top}
+.board span[data-flip=true] img {transform:scale(-1,1.163)}
+.board span:before {content:"";position:absolute;inset:59% -3% 1% 8%;background:radial-gradient(ellipse,#361702c9,transparent 70%);z-index:-1}
+.board button[aria-pressed=true] span {filter:drop-shadow(2px 4px 3px #261606ac);z-index:20;translate:0 -4%}
+.board i {position:absolute;width:22%;aspect-ratio:1;border-radius:50%;background:#31281977;box-shadow:inset 0 1px 2px #0006,0 1px #fff8}
+.board i.capture {width:96%;border:.7cqw solid #8c251db8;background:none}
+.promotion {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0006;z-index:25}
+.promotion button {width:17%;aspect-ratio:1;color:#241d19;font:10cqw/1 'Apple Symbols',serif}
+.scores {
+  width:clamp(155px,28%,190px);display:flex;flex-direction:column;padding:13px;gap:9px;
+  background:linear-gradient(90deg,#eac28e85,#f2cb9c77 74%,#c98e5c42),var(--wear) 84% center/cover;
+  overflow:auto;border-left:1px solid #54381f;box-shadow:inset 1px 0 #fff5,inset 0 0 13px #4e2e155c;
+  color:#321803;text-shadow:0 1px #ffdc9fd9,0 -.6px #532908;font-weight:600
+}
+.turn {flex:none;height:30px;border:1px solid #513a28;border-radius:2px 4px 2px 3px;box-shadow:inset 1px 2px 5px #261c11b0,0 1px #ffe4c2cc;
+  background:var(--white-square);display:grid;place-items:center;text-align:center;font-weight:600}
+.turn[data-turn=b] {background:var(--black-square)}
+.turn:not(:empty) {height:auto;min-height:28px;padding:4px;background:#f6e2bc}
+.scores fieldset {border:none;min-width:0;padding:0;margin:0;display:grid;gap:1px}
+.scores legend {padding:0 0 5px;width:100%;font:bold 14px Georgia,serif;border-bottom:1px solid #53341977;box-shadow:0 1px #fff3;margin-bottom:4px}
+.scores label {display:flex;align-items:center;gap:6px;position:relative;min-height:25px;cursor:pointer}
+.scores input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.scores fieldset:disabled {opacity:.64}
+.scores fieldset:disabled label {cursor:default}
+.scores label svg {width:20px;flex:none;fill:none;pointer-events:none;stroke-linejoin:bevel}
+.scores .incision {visibility:hidden}
+.scores input:focus-visible + svg {outline:2px solid #2677cd;border-radius:50%}
+.scores input:checked + svg .incision {visibility:visible}
+@media(prefers-reduced-motion:no-preference){
+  .scores input:checked + svg[data-ink=true] .incision {animation:carve .21s ease-out backwards}
+  .scores input:checked + svg[data-ink=true] .incision:last-child {animation-delay:.26s}
+}
+@keyframes carve {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.match-actions {display:grid;margin-top:auto;gap:7px;padding-top:6px}
+.match-actions button {font:bold 13px Georgia,serif;padding:6px 4px;border:1px solid #4c260ecc;
+  border-radius:3px 1px 4px 2px;background:#ffe2aa27;box-shadow:inset 1px 2px 4px #441b07a3,0 1px #ffdc9fb0;
+  text-shadow:0 1px #ffdfa6,0 -.5px #4d2a12}
+.match-actions button:last-child {order:-1;border-radius:1px 4px 2px 3px;background:#35150260;color:#ffe2b7;text-shadow:0 -1px 1px #200d00,0 1px #593112}
+.match-actions button:not(:disabled):hover {background-color:#ffe0a448;color:#291306;text-shadow:0 1px #ffddab}
+.taken {display:grid;gap:2px;padding:3px 6px 5px;background:#30180552;border-radius:3px;
+  box-shadow:inset 0 2px 4px #2d1408a1,0 1px #ffdfad94}
+.taken > div {display:flex;align-items:end;flex-wrap:wrap}
+.trophy {width:16.66%;filter:drop-shadow(1px 1px 1px #260e0099)}
+.trophy img {display:block;width:100%;aspect-ratio:2/3}
+.taken > div:has(:nth-child(7)) .trophy {width:12.5%}
+.taken > div:has(:nth-child(9)) .trophy {width:11.4%}
+.taken > div:has(:nth-child(9)) .trophy:not(:first-child) {margin-left:-5.2%}
+.taken:not(:has(.trophy)) {display:none}
+@container (height < 410px) {
+  .scores {padding:7px;gap:6px;font-size:11px}
+  .scores label {min-height:20px}
+  .scores legend {font-size:12px;padding-bottom:2px;margin-bottom:2px}
+  .match-actions {padding-top:4px;gap:4px}
+  .match-actions button {padding:3px}
+  .taken {display:flex;gap:0;padding:0 4px 2px}
+  .taken > div {flex:1}
+  .trophy {width:min(15px,calc(100% / 6))}
+  .trophy:not(:first-child) {margin-left:-8%}
+  .turn {height:18px}
+}
+@container (height < 298px) {
+  .scores:has(.trophy) {gap:2px;padding-block:4px}
+  .scores:has(.trophy) label {min-height:17px}
+  .scores:has(.trophy) .match-actions {padding-top:2px}
+  .scores .taken > div {justify-content:flex-start;flex-wrap:nowrap}
+  .scores .taken > div:last-child {justify-content:flex-end}
+  .scores .taken > div:has(:nth-child(9)) .trophy {width:15%}
+  .scores .taken > div:has(:nth-child(9)) .trophy:not(:first-child) {margin-left:-9%}
+  .scores {gap:4px;padding:5px 8px}
+  .scores label {min-height:18px}
+  .scores label svg {width:16px}
+  .match-actions {grid-template-columns:1fr 1fr}
+  .match-actions button {padding:3px 0}
+}
+@container (width < 455px) and (height > 320px), (width < 340px) {
+  .chess .tabletop {width:100%;height:calc(100% - 148px);flex:none}
+  .chess .scores {position:absolute;bottom:0;width:100%;height:148px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:6px 10px;font-size:11px}
+  .scores legend {font-size:12px;padding-bottom:2px;margin-bottom:1px}
+  .scores label {min-height:19px}
+  .scores label svg {width:17px}
+  .turn {grid-column:1/-1;height:15px}
+  .taken {grid-column:1/-1;display:flex;gap:6px;padding:0 4px 2px}
+  .taken > div {flex:1;flex-wrap:nowrap}
+  .scores .trophy {max-width:18px}
+  .chess:has(.trophy) .tabletop {height:calc(100% - 182px)}
+  .chess:has(.trophy) .scores {height:182px}
+  .match-actions {display:contents}
+  .match-actions button {padding:3px}
+  .match-actions button:last-child {order:0}
+}

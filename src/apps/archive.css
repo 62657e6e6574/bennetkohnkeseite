@@ -1,0 +1,71 @@
+.files.archive {container-type:size;color:#292929}
+.archive .tools {flex-wrap:nowrap;gap:9px}
+.files.archive .tools input {max-width:165px}
+.archive .tools strong,.archive footer button {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.archive .seg {display:flex;flex:none}
+.archive .seg button {border-radius:5px 0 0 5px;font-size:10px;width:31px;height:23px;padding:0;color:#464646}
+.archive .seg button+button {border-radius:0 5px 5px 0;margin-left:-1px}
+.archive .seg svg {width:13px;vertical-align:middle;fill:currentColor}
+.archive .seg [aria-pressed=true] {background:linear-gradient(#777,#aaa);color:white;box-shadow:inset 0 1px 3px #0005}
+.archive .split aside {width:23%;min-width:142px;max-width:185px;padding:6px 0}
+.archive aside small {margin:11px 10px 4px}
+.archive aside button {display:flex;gap:7px;align-items:center;padding:4px 10px;height:25px}
+.archive aside :is(b,svg) {width:15px;height:15px;color:#677e96;text-align:center;fill:currentColor;filter:drop-shadow(0 1px #fff9)}
+.archive aside [aria-pressed=true] :is(b,svg) {color:white;filter:drop-shadow(0 1px #0004)}
+.archive footer {justify-content:start;padding:0 7px;flex:none;height:24px}
+.archive footer button {padding:4px;min-width:42px}
+.archive footer button:hover {color:#21559b}
+.shelf {flex:1;min-width:0;overflow:auto}
+.shelf.tiles {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(133px,100%),1fr));align-content:start;grid-auto-rows:max-content;gap:12px 3px;padding:18px 12px}
+.shelf.tiles button {display:flex;flex-direction:column;align-items:center;gap:7px;min-height:85px;height:max-content}
+.shelf span {padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tiles span {max-width:155px;text-wrap:balance}
+.shelf p {grid-column:1/-1;margin:35px auto;text-align:center;color:#767676}
+.shelf button:focus > span {background:#386ad4;color:white}
+.shelf.rows button {display:flex;align-items:center;text-align:left;padding:4px 12px;width:100%;gap:5px}
+.shelf.rows button:nth-child(odd) {background:#edf3fc}
+.shelf.rows button:focus {background:#386ad4;color:white}
+.folder-icon {display:grid;position:relative;width:62px;aspect-ratio:1.32;flex:none;isolation:isolate;
+  background:linear-gradient(#5e9dc5,#9ddaff 40%);border-radius:4px;box-shadow:0 1px 2px #0005,inset 0 0 0 1px #4785ac; margin-top:5px}
+.folder-icon:before,.folder-icon:after {content:'';position:absolute;z-index:-1}
+.folder-icon:before {top:-8%;left:0;width:44%;height:17%;border-radius:4px 5px 0 0;background:linear-gradient(#86c4e9,#619ec6);box-shadow:inset 0 1px #4785ac}
+.folder-icon:after {inset:14% -1% 0;background:linear-gradient(165deg,#bfeaff,#87c5ee 75%,#76b7de);border:1px solid #66a4c8;border-radius:3px 3px 4px 4px;box-shadow:inset 0 1px #e2f7ff,0 -2px 1px #eaf9ff,0 -4px 1px #36729488}
+.folder-icon svg {width:36%;place-self:center;margin-top:10%;fill:#4385ad;filter:drop-shadow(0 1px #fff9)}
+.rows .folder-icon {width:21px;margin:2px 0}
+.rows .folder-icon:after {box-shadow:inset 0 1px #e2f7ff}
+@container (max-width:465px) {
+ .archive .tools strong {display:none}
+ .archive .tools {padding-inline:6px;gap:4px}
+ .archive .split aside {min-width:105px;font-size:11px}
+ .archive aside button {padding:4px 6px}
+ .archive aside :is(b,svg) {display:none}
+}
+@container (max-height:260px) {
+ .shelf.tiles {padding-block:12px;gap:6px}
+}
+.archive .shelf button[hidden] {display:none}
+.archive button[data-drop=yes] {background:linear-gradient(#739ed4,#416ba9);color:white;border-radius:5px}
+.archive .shelf[data-drop=yes] {box-shadow:inset 0 0 0 2px #6397d9}
+.archive button[data-drop=no] {opacity:.55}
+.archive .shelf button[data-travelling=true] {position:fixed;left:-10000px;pointer-events:none}
+.shelf [data-slot] {border-radius:5px;background-color:#509aff19}
+.shelf.tiles [data-slot=before] {box-shadow:inset 3px 0 #387fde}
+.shelf.tiles [data-slot=after] {box-shadow:inset -3px 0 #387fde}
+.shelf.rows [data-slot=before] {box-shadow:inset 0 2px #387fde}
+.shelf.rows [data-slot=after] {box-shadow:inset 0 -2px #387fde}
+
+.shelf .archive-folder {touch-action:none;-webkit-touch-callout:none}
+.desktop-disc[data-drop=yes] {box-shadow:0 0 0 2px #6397d9}
+.desktop-disc .folder-icon {position:absolute;width:82%;left:9%;top:22%;margin:0}
+
+.shelf.rows {container-type:inline-size}
+.shelf.rows button>i {flex-shrink:0}
+.shelf.rows button>span {flex:1;min-width:0}
+.shelf :is(.file-date,.file-size) {display:none;flex:none;color:#626c78;font-size:11px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;text-transform:none}
+.shelf button:focus :is(.file-date,.file-size) {color:inherit}
+@container (min-width:245px) {
+  .shelf.rows .file-date {display:block;width:75px}
+}
+@container (min-width:390px) {
+  .shelf.rows .file-size {display:block;width:77px}
+}

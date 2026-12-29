@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="aqua" x2="0" y2="1">
+      <stop stop-color="#c4e9fa"/><stop offset=".48" stop-color="#84c2eb"/><stop offset="1" stop-color="#498acc"/>
+    </linearGradient>
+    <linearGradient id="hand" x2="1" y2="0">
+      <stop stop-color="#4687c4"/><stop offset=".6" stop-color="#79b6e3"/><stop offset="1" stop-color="#6aa9dd"/>
+    </linearGradient>
+    <path id="q" fill-rule="evenodd" d="M108 89L118 99V117H100L90 108A55 55 0 1 1 108 89ZM94 61A33 33 0 1 0 28 61A33 33 0 1 0 94 61Z"/>
+  </defs>
+  <use href="#q" fill="url(#aqua)" stroke="#3769a2" stroke-width="1.6" stroke-linejoin="round"/>
+  <use href="#q" fill="none" stroke="#e6f6ff" stroke-width=".8" transform="translate(0 1)" opacity=".55"/>
+  <g transform="rotate(45 61 61)">
+    <rect x="54" y="16" width="14" height="53" rx="7" fill="url(#hand)" stroke="#356ba1"/>
+    <path d="M54 15H68V27H54Z" fill="#f2faff" stroke="#9de4ff"/>
+  </g>
+</svg>
