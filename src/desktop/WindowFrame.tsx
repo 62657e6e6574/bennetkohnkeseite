@@ -21,8 +21,11 @@ export function WindowFrame({app,controls,index,active,hidden,zoom,setZoom,block
   const {W,H}=bounds
   const initialWidth=app==='player'?Math.min(spec.width,Math.max(310,W*.55)):spec.width
   const compact=phone.matches
-  const width=compact?Math.max(240,Math.min(spec.width*.62,W*.60)):initialWidth
-  const height=compact?Math.min(spec.height*.64,H*.89):spec.height
+  const player=compact&&app==='player'
+  const height=compact?Math.min(spec.height*.64,H*(player ? .96 : .89)):spec.height
+  // On short phones leave room for the title, controls and rim above the half disc.
+  const width=player?Math.min(spec.width*.62,Math.max(225,(height-74)/.45)):
+    compact?Math.max(240,Math.min(spec.width*.62,W*.60)):initialWidth
   const w=Math.min(saved?.w??width,W),h=Math.min(saved?.h??height,H)
   // Alternate sides so the previous window's title and controls remain accessible.
   const x=compact?(W-w)*[.08,.92,.22,.78,.5][slot]:(W-w)/2+(app==='player'?0:offset)
@@ -45,7 +48,7 @@ export function WindowFrame({app,controls,index,active,hidden,zoom,setZoom,block
     el.setPointerCapture(e.pointerId)
     el.onpointermove=ev=>{
       const dx=ev.clientX-e.clientX,dy=ev.clientY-e.clientY
-      remember(resize?{...box,w:Math.min(area.clientWidth-box.x,Math.max(compact?230:310,box.w+dx)),
+      remember(resize?{...box,w:Math.min(area.clientWidth-box.x,Math.max(player?225:compact?230:310,box.w+dx)),
         h:Math.min(area.clientHeight-box.y,Math.max(compact?130:210,box.h+dy))}:
         {...box,x:clamp(box.x+dx,area.clientWidth-box.w),y:clamp(box.y+dy,area.clientHeight-box.h)})
     }
