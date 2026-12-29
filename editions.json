@@ -109,5 +109,6 @@
   {"version":"1.01.06","change":"Handy-Pegel für Bedientöne −5 dB und für Medien −15 dB","digest":"0700c209b5312130c13b39b5f249fd2c21fa679b628eae63ca0acae2e5529ce1"},
   {"version":"1.01.07","change":"Touch-Scrollen und Halten, mobile Tonbalance, CD-Ansicht, Dock, Vollbildhinweis und Laptop-Mauszeiger","digest":"79a5c0b036c9f2add9547702f13d4c0a05f424c42e90651e79c34c67018e7482"},
   {"version":"1.01.08","change":"Randlose, grössere Zimmeransicht im Handy-Vollbild mit sicheren Abständen","digest":"80a4d564b064ff60f327ea94ae024240de3916aeb4b34c86c71efa613449c749"},
-  {"version":"1.01.09","change":"Dezentere CD-Körnung, besonders auf dem Handy","digest":"17372e21697594988d151c846293a14f1d479bff3b7bba683fbd28781f0d364f"}
+  {"version":"1.01.09","change":"Dezentere CD-Körnung, besonders auf dem Handy","digest":"17372e21697594988d151c846293a14f1d479bff3b7bba683fbd28781f0d364f"},
+  {"version":"1.01.10","change":"Handyfenster, Dock, Uhr, 200 ms Haltezeit, CD-Ausschnitt, Drehhinweis und Lautstärkeregler","digest":"1dec84bef2fe322c913c14892aa2afc73b7d029b7cfdf4a3bfd306849416a42a"}
 ]

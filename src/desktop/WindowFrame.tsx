@@ -14,15 +14,15 @@ export function WindowFrame({app,controls,index,active,hidden,zoom,setZoom,block
   const {t}=useLanguage()
   const spec=apps[app]
   const ref=useRef<HTMLElement>(null)
-  const [saved,remember]=useLocal<{x:number,y:number,w:number,h:number}|null>((phone.matches?'phoneFrame2:':'frame:')+app,null)
+  const [saved,remember]=useLocal<{x:number,y:number,w:number,h:number}|null>((phone.matches?'phoneFrame3:':'frame:')+app,null)
   const [bounds,measure]=useState({W:0,H:0})
   const slot=useRef(index%5).current
   const offset=slot*19
   const {W,H}=bounds
   const initialWidth=app==='player'?Math.min(spec.width,Math.max(310,W*.55)):spec.width
   const compact=phone.matches
-  const width=compact?Math.max(300,Math.min(spec.width*.74,W*(app==='games' ? .73 : .65))):initialWidth
-  const height=compact?Math.min(spec.height*.8,H*.98):spec.height
+  const width=compact?Math.max(240,Math.min(spec.width*.62,W*.60)):initialWidth
+  const height=compact?Math.min(spec.height*.64,H*.89):spec.height
   const w=Math.min(saved?.w??width,W),h=Math.min(saved?.h??height,H)
   // Alternate sides so the previous window's title and controls remain accessible.
   const x=compact?(W-w)*[.08,.92,.22,.78,.5][slot]:(W-w)/2+(app==='player'?0:offset)
@@ -45,8 +45,8 @@ export function WindowFrame({app,controls,index,active,hidden,zoom,setZoom,block
     el.setPointerCapture(e.pointerId)
     el.onpointermove=ev=>{
       const dx=ev.clientX-e.clientX,dy=ev.clientY-e.clientY
-      remember(resize?{...box,w:Math.min(area.clientWidth-box.x,Math.max(compact?294:310,box.w+dx)),
-        h:Math.min(area.clientHeight-box.y,Math.max(compact?180:210,box.h+dy))}:
+      remember(resize?{...box,w:Math.min(area.clientWidth-box.x,Math.max(compact?230:310,box.w+dx)),
+        h:Math.min(area.clientHeight-box.y,Math.max(compact?130:210,box.h+dy))}:
         {...box,x:clamp(box.x+dx,area.clientWidth-box.w),y:clamp(box.y+dy,area.clientHeight-box.h)})
     }
     el.onlostpointercapture=()=>{el.onpointermove=null}

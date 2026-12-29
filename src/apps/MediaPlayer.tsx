@@ -30,7 +30,11 @@ export function MediaPlayer({item,volume}:{item:Recording,volume:number}){
     // Match the music at the default 60% × 60%, limiting boosts of quiet ambience.
     const loudness=(memoLoudness as Record<string,number>)[item.file]??-24
     const trim=phone.matches ? 10**(Math.min(8,-25-loudness)/20) : 1
-    setMediaLevel(el,volume*level/10000*trim)
+    // Keep headroom above the default setting for unusually quiet recordings.
+    const input=volume*level/10000
+    const base=.36*trim
+    const gain=trim>1&&input>.36 ? base+(1-base)*(input-.36)/.64 : input*trim
+    setMediaLevel(el,gain)
   },[volume,level,item.file])
   useLayoutEffect(()=>{
     const el=audio.current!

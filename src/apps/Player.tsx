@@ -2,7 +2,7 @@ import {setMediaLevel,releaseMedia} from './mediaBase'
 import {ids,albums,home} from './discs'
 import {amplitude,trackInfo} from './musicInfo'
 import {Drive,type Brake} from './Drive'
-import {useEffect,useRef,useState,type CSSProperties} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react'
 import {useLocal} from '../useLocal'
 import {useLanguage} from '../i18n'
 import {useNowPlaying} from './useNowPlaying'
@@ -58,7 +58,7 @@ export function Player({c}:{c:Controls}){
       releaseMedia(other)
     }
   },[id])
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     setMediaLevel(audio.current!,amplitude(track,c.volume,level))
   },[c.volume,level,id,track,audio])
   useEffect(()=>{
@@ -248,7 +248,7 @@ export function Player({c}:{c:Controls}){
             }}
             onPointerMove={e=>{
               const start=drag.current
-              if(start?.id===e.pointerId)adjust(start.level+Math.round((start.y-e.clientY)/3))
+              if(start?.id===e.pointerId)adjust(start.level+Math.round((start.y-e.clientY)/(e.pointerType==='touch'?1.25:3)))
             }}
             onLostPointerCapture={()=>{drag.current=null}}
             onMouseDown={e=>e.preventDefault()}

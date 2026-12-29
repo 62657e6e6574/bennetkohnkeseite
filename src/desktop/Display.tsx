@@ -33,7 +33,8 @@ export function LandscapeNotice(){
     <div>
       <svg viewBox="0 0 64 64" width="62" height="62" aria-hidden="true">
         <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="5" y="28" width="53" height="29" rx="5"/><path d="M13 29v27m36-27v27M15 20a19 19 0 0 1 34 0m-1-10 1 10-10-2"/>
+          <rect x="5" y="28" width="53" height="29" rx="5"/><path d="M13 29v27m36-27v27"/>
+          <path transform="translate(64 0) scale(-1 1)" d="M15 20a19 19 0 0 1 34 0m-1-10 1 10-10-2"/>
         </g><circle cx="54" cy="42" r="1.6" fill="currentColor"/>
       </svg>
       <p id="turn-info">{t('Diese Website ist für das Querformat gemacht. Dreh dein Handy, um fortzufahren.')}</p>
@@ -82,6 +83,6 @@ export function FullscreenButton(){
           </g>)}
       </svg>
     </button>
-    {hint&&<span role="status">{ios?t('Ohne Safari-Leisten: Teilen → Zum Home-Bildschirm → Als Web-App öffnen.'):t('Vollbild ist in diesem Browser nicht verfügbar.')}</span>}
+    {hint&&<span role="status">{ios?t('Vollbild: Teilen → Zum Home-Bildschirm → Als Web-App öffnen.'):t('Vollbild ist in diesem Browser nicht verfügbar.')}</span>}
   </div>
 }

@@ -146,9 +146,10 @@ button:focus-visible {outline:2px solid #258dff;outline-offset:-2px}
 .frame:not(.minimized){pointer-events:auto}
 @media (pointer:coarse) and (orientation:landscape){
   .bar {padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
-  .desktop {--home:env(safe-area-inset-bottom,0px)}
+  .desktop {--home:min(5px,env(safe-area-inset-bottom,0px))}
   .ledge {padding-bottom:calc(var(--gap) + var(--home))}
   .windows {margin-bottom:var(--home)}
+  .bar:not(:has(.screen-mode)) .clock {margin-left:auto}
   .windows {margin-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
   .tools button,aside button {min-height:29px}
 }
@@ -175,22 +176,24 @@ button:focus-visible {outline:2px solid #258dff;outline-offset:-2px}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
   html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .desktop {--bar:24px;--icon:min(calc(var(--size)*.79),8vw,12.2dvh);--lip:calc(var(--icon) + var(--gap))}
-  .desktop .frame .title {height:24px;font-size:11px}
-  .desktop .frame .lights {left:6px;gap:11px}
-  .desktop .frame .lights button {width:14px;height:14px}
-  .desktop .frame .content {zoom:.82}
+  .desktop .frame .title {height:20px;font-size:10px}
+  .desktop .frame .lights {left:6px;gap:10px}
+  .desktop .frame .lights button {width:11px;height:11px;font-size:10px;line-height:9px}
+  .desktop .frame .lights button:before {inset:-5px}
+  .desktop .frame .content {zoom:.67}
+  .desktop .frame.full .content {zoom:.82}
   .desktop .screen-mode span {width:265px;line-height:1.45}
   .desktop .archive .shelf.tiles {grid-template-columns:repeat(auto-fill,minmax(97px,1fr));padding:9px;gap:5px}
   .desktop .archive .shelf.tiles button {min-height:78px;gap:5px}
   .desktop .archive .tools {min-height:30px;padding-block:2px}
   .desktop .archive footer {height:20px}
   @media (max-height:260px){
-    .desktop .frame[data-app=settings] .content {zoom:.63}
+    .desktop .frame:not(.full)[data-app=settings] .content {zoom:.56}
     .desktop .archive .shelf.tiles button {gap:2px}
   }
   @media (max-height:325px){
-    .desktop .frame .content {zoom:.73}
-    .desktop .frame[data-app=games] .content {zoom:.8}
+    .desktop .frame .content {zoom:.60}
+    .desktop .frame.full .content {zoom:.73}
     .desktop .archive .shelf.tiles button {min-height:min(70px,26dvh)}
     .desktop .archive .shelf.tiles {padding-block:6px}
   }

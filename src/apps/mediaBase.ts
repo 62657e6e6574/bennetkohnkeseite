@@ -1,16 +1,14 @@
 import {audioOutput} from '../audioContext'
 import {phone} from '../phone'
 
-// Keep native playback wherever the element honours volume changes.
-const probe=new Audio()
-probe.volume=.5
-const fixedVolume=phone.matches&&probe.volume===1&&!!window.AudioContext
-export const mediaBase=fixedVolume?location.origin+'/listen/':'https://medien.bennetkohnke.com/'
+// A readable volume property does not guarantee audible attenuation on a phone.
+const useGain=phone.matches&&!!window.AudioContext
+export const mediaBase=useGain?location.origin+'/listen/':'https://medien.bennetkohnke.com/'
 const stages=new WeakMap<HTMLMediaElement,GainNode>()
 
 export function setMediaLevel(el:HTMLMediaElement,value:number){
   const level=Math.min(1,value)
-  if(fixedVolume){
+  if(useGain){
     let stage=stages.get(el)
     if(!stage){
       const ctx=audioOutput()
@@ -18,8 +16,9 @@ export function setMediaLevel(el:HTMLMediaElement,value:number){
       stage.gain.value=level
       ctx.createMediaElementSource(el).connect(stage).connect(ctx.destination)
       stages.set(el,stage)
+    }else{
+      stage.gain.setTargetAtTime(level,stage.context.currentTime,.006)
     }
-    stage.gain.value=level
   }else el.volume=level
   el.muted=level===0
 }

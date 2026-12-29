@@ -177,7 +177,7 @@ function MovableFile({c,date,bytes,audioFile,folderId,fileId,summary,reorder,arc
         draggedClick.current=true
         file.dataset.held='true'
         mark()
-      },1000)
+      },200)
     }
     file.setPointerCapture(e.pointerId)
     file.onpointermove=ev=>{

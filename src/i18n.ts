@@ -17,7 +17,7 @@ const texts:Record<string,[string,string,string,string]>={
  'Bitte Gerät drehen':['Rotate your phone','Tourne ton téléphone','Bitte Handy dräie','スマホを横向きにしてください'],
  'Diese Website ist für das Querformat gemacht. Dreh dein Handy, um fortzufahren.':['This site works in landscape. Turn your phone sideways to continue.','Ce site est conçu pour le mode paysage. Tourne ton téléphone pour continuer.','Die Website isch fürs Querformat gmacht. Dräi dis Handy zum Wiitermache.','このサイトは横向き専用です。スマホを横にすると続けられます。'],
  'Vollbild':['Full screen','Plein écran','Vollbild','全画面'],
- 'Ohne Safari-Leisten: Teilen → Zum Home-Bildschirm → Als Web-App öffnen.':['Share → Add to Home Screen → Open as Web App.','Partager → Sur l’écran d’accueil → Ouvrir comme app web.','Teile → Zum Home-Bildschirm → Als Web-App öffne.','共有 → ホーム画面に追加 → Webアプリとして開く。'],
+ 'Vollbild: Teilen → Zum Home-Bildschirm → Als Web-App öffnen.':['Share → Add to Home Screen → Open as Web App.','Partager → Sur l’écran d’accueil → Ouvrir comme app web.','Teile → Zum Home-Bildschirm → Als Web-App öffne.','共有 → ホーム画面に追加 → Webアプリとして開く。'],
  'Vollbild ist in diesem Browser nicht verfügbar.':['Full screen is unavailable in this browser.','Le plein écran est indisponible dans ce navigateur.','Vollbild isch i dem Browser nöd verfüegbar.','このブラウザでは全画面を利用できません。'],
  'Passwort':['Password','Mot de passe','Passwort','パスワード'],
  'Falsches Passwort.':['Incorrect password.','Mot de passe incorrect.','Falschs Passwort.','パスワードが違います。'],
