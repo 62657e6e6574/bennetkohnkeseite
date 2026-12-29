@@ -9,7 +9,7 @@ const lion: Partial<Record<App,string>> = {
 import {Icon} from './Icon'
 export function LionIcon({app,full,date}:{app:App,full:boolean,date:Date}){
   if(app==='media')return <img draggable={false} alt="" src={import.meta.env.BASE_URL+'lion/quickplayer.svg'}/>
-  if(app==='notes')return <img draggable={false} alt="" src={import.meta.env.BASE_URL+'lion/bk-notes.png'}/>
+  if(app==='notes')return <img draggable={false} alt="" src={import.meta.env.BASE_URL+'lion/notes-384.webp'}/>
   const file=app==='trash'&&full?'42d3cc6679':lion[app]
   return file?<img draggable={false} alt="" src={import.meta.env.BASE_URL+'lion/'+file+'.webp'}/>:<Icon app={app} date={date}/>
 }

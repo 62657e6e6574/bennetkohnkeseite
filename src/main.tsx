@@ -12,6 +12,7 @@ import {canNest,migrateFolder,type FolderLayout} from './apps/folders'
 import {useDiscs,type Disc,type Album} from './apps/discs'
 import {Dock,type DockItem} from './desktop/Dock'
 import {useLocal} from './useLocal'
+import {FullscreenButton,LandscapeNotice} from './desktop/Display'
 import {WindowFrame} from './desktop/WindowFrame'
 import './desktop/lion.css'
 
@@ -152,7 +153,7 @@ function Desktop({intro,resetAll}:{intro:boolean,resetAll:()=>void}){
         <button className={name===apps.player.name?'cd-name':undefined} key={name} onClick={()=>{show('');run()}}>{t(name)}</button>)}</div>}
     </div>
   }
-  const windows:App[]=recording?[...order,'media']:order
+  const windows:App[]=recording||stack.includes('media')?[...order,'media']:order
   return <Language.Provider value={language}><div className="desktop" data-fullscreen={!!fullscreen} style={{'--size':size+'px','--count':windows.length+1} as CSSProperties}
     onPointerDown={e=>{if(!(e.target as HTMLElement).closest('.menu'))show('')}}>
     <header className="bar">
@@ -162,6 +163,7 @@ function Desktop({intro,resetAll}:{intro:boolean,resetAll:()=>void}){
       ]:[['Finder öffnen',()=>open('finder')]])}
       {dropdown('Darstellung',[['Dock einstellen …',()=>open('settings')]])}
       {dropdown('Fenster',stack.length?stack.map(a=>[apps[a].name,()=>open(a)]):[['Finder öffnen',()=>open('finder')]])}
+      <FullscreenButton/>
       <button className="clock" onClick={()=>open('calendar')}>{date.toLocaleDateString(['de-DE','en-GB','fr-FR','de-CH','ja-JP'][language],{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</button>
     </header>
     <div className="workspace">
@@ -172,7 +174,7 @@ function Desktop({intro,resetAll}:{intro:boolean,resetAll:()=>void}){
     </div>
     {access.prompt}
     <Dock layout={layout} save={setLayout} stack={stack} controls={c}/>
-  </div></Language.Provider>
+  </div><LandscapeNotice/></Language.Provider>
 }
 createRoot(document.getElementById('root')!).render(<AppRoot/>)
 

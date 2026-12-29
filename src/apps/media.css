@@ -36,3 +36,7 @@
 
 .record-lcd strong[data-long=true] {font-size:clamp(12px,3.55cqw,23px);overflow-wrap:anywhere;white-space:normal;line-height:1.1}
 .record-lcd time {flex:none}
+
+.open-recordings {padding:5px 14px;border:1px solid #737d84;border-radius:14px;color:#233640;
+  background:linear-gradient(#fff,#d4d7da 50%,#bfc4c8 51%,#f7f8fa);box-shadow:0 1px 2px #0004,inset 0 1px #fff}
+.open-recordings:active {filter:brightness(.88)}

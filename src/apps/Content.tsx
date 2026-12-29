@@ -10,7 +10,9 @@ import { useState } from 'react'
 import { LionIcon } from './LionIcon'
 import {useLanguage} from '../i18n'
 import {Preferences} from './Preferences'
-import { apps, order, type App, type Controls, type Note } from './registry'
+import {MailIcon} from './MailIcon'
+import {voiceFolder} from './folders'
+import { apps, programs, launchProgram, type App, type Controls, type Note } from './registry'
 import './apps.css'
 
 function Calendar({date}:{date:Date}){
@@ -60,9 +62,14 @@ function Files({app,c}:{app:App,c:Controls}){
   const warning='Endgültig löschen? Notizen gehen verloren. CDs und Aufnahmen kommen erst beim Zurücksetzen zurück.'
   if(!trash)return <Archive c={c} folder={folder} navigate={set} query={query} search={search}>
     <div className="grid">
-      {order.filter(a=>a!=='finder'&&a!=='trash'&&matches(t(apps[a].name))).map(a=>
-        <button data-app={a} key={a} onDoubleClick={()=>c.open(a)} onClick={e=>{if(!e.detail||matchMedia('(pointer:coarse)').matches)c.open(a)}}>
-          <LionIcon full={false} app={a} date={c.date}/><span>{t(apps[a].name)}</span></button>)}
+      {programs.map(a=>{
+        const name=a==='mail'?'Mail':t(apps[a].name)
+        if(!matches(name))return null
+        const launch=()=>a==='finder'?c.openFolder('archive'):launchProgram(a,c.open)
+        return <button data-app={a} key={a} onDoubleClick={()=>{if(!matchMedia('(pointer:coarse)').matches)launch()}}
+          onClick={e=>{if(!e.detail||matchMedia('(pointer:coarse)').matches)launch()}}>
+          {a==='mail'?<MailIcon/>:<LionIcon full={false} app={a} date={c.date}/>}<span>{name}</span></button>
+      })}
     </div>
   </Archive>
   return <div className="files">
@@ -93,7 +100,10 @@ export function Content({app,c}:{app:App,c:Controls}){
   const {t}=useLanguage()
   switch(app){
     case 'finder':case 'trash':return <Files key={app==='finder'?c.finderStart.version:app} app={app} c={c}/>
-    case 'media':return c.recording&&<MediaPlayer key={c.recordingVersion} item={c.recording} volume={c.volume}/>
+    case 'media':return !c.recording?<div className="recorder"><div className="record-panel">
+      <div className="record-lcd" style={{alignItems:'center',justifyContent:'center'}}>
+        <button className="open-recordings" onClick={()=>c.openFolder(voiceFolder)}>{t('Sprachaufnahmen öffnen')}</button>
+      </div></div></div>:<MediaPlayer key={c.recordingVersion} item={c.recording} volume={c.volume}/>
     case 'player':return <Player c={c}/>
     case 'calendar':return <Calendar date={c.date}/>
     case 'games':return <ChessGame/>

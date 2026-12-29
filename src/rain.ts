@@ -1,3 +1,4 @@
+import {audioOutput} from './audioContext'
 // The room ambience should not compete with the CD for the lock screen.
 // Decode two short sections at a time rather than keeping 12 minutes of stereo PCM.
 const url=import.meta.env.BASE_URL+'audio/rain.mp3'
@@ -6,6 +7,7 @@ const frames=27784,chunk=1200,frameTime=1152/44100
 const byte=(frame:number)=>58+Math.floor(frame*144*64000/44100)
 let whole:ArrayBuffer|undefined
 let ctx:AudioContext|undefined,output:GainNode|undefined
+let finished=false
 let started:number|undefined
 let level=.6
 async function section(context:AudioContext,frame:number){
@@ -35,7 +37,8 @@ function schedule(context:AudioContext,frame:number,at:number,buffer:AudioBuffer
     source.disconnect()
     if(frame+chunk>=frames){
       whole=undefined
-      void context.close()
+      finished=true
+      output?.disconnect()
     }else queue(context,frame+2*chunk)
   }
 }
@@ -48,14 +51,14 @@ function queue(context:AudioContext,frame:number){
 export const rain={
   get currentTime(){return ctx&&started!==undefined?ctx.currentTime-started:0},
   get paused(){return ctx?.state!=='running'},
-  get ended(){return ctx?.state==='closed'},
+  get ended(){return finished},
   set volume(value:number){
     level=value
     if(output&&ctx)output.gain.setTargetAtTime(level,ctx.currentTime,.01)
   },
   pause(){void ctx?.suspend()},
   async play(){
-    ctx??=new AudioContext()
+    ctx??=audioOutput()
     const context=ctx
     if(context.state!=='running'){
       const resume=context.resume()

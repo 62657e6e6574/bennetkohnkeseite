@@ -1,6 +1,6 @@
 .chess {
   --white-square:#eeedeb;--black-square:#918e8c;
-  --wear:url('/chess/oak.jpg');
+  --wear:url('/chess/oak.webp');
   height:100%;display:flex;min-width:0;container-type:size;background:#96694b;
   font:12px 'Lucida Grande',Arial,sans-serif}
 .tabletop {display:grid;place-items:center;flex:1;min-width:0;container-type:size;overflow:hidden;
@@ -14,7 +14,7 @@
 .board button[data-dark=true] {background:var(--black-square)}
 /* A neutral grain layer across the squares, below the pieces. */
 .board::after {content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(105deg,#fff2,transparent 43%,#0002),url('/chess/grain.png') center/100% 100%;
+  background:linear-gradient(105deg,#fff2,transparent 43%,#0002),url('/chess/grain.webp') center/100% 100%;
   mix-blend-mode:overlay;filter:contrast(1.8);opacity:.16}
 /* An active filter on a square traps its piece below the next row. */
 .content .board button[data-square]:active {filter:none}

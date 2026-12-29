@@ -13,6 +13,11 @@ export function translator(language:number){
   }
 }
 const texts:Record<string,[string,string,string,string]>={
+ 'Sprachaufnahmen öffnen':['Open voice recordings','Ouvrir les enregistrements','Sprachufnahme öffne','録音を開く'],
+ 'Bitte Gerät drehen':['Rotate your phone','Tourne ton téléphone','Bitte Handy dräie','スマホを横向きにしてください'],
+ 'Diese Website ist für das Querformat gemacht. Dreh dein Handy, um fortzufahren.':['This site works in landscape. Turn your phone sideways to continue.','Ce site est conçu pour le mode paysage. Tourne ton téléphone pour continuer.','Die Website isch fürs Querformat gmacht. Dräi dis Handy zum Wiitermache.','このサイトは横向き専用です。スマホを横にすると続けられます。'],
+ 'Vollbild':['Full screen','Plein écran','Vollbild','全画面'],
+ 'Vollbild ist in diesem Browser nicht verfügbar.':['Full screen is unavailable in this browser.','Le plein écran est indisponible dans ce navigateur.','Vollbild isch i dem Browser nöd verfüegbar.','このブラウザでは全画面を利用できません。'],
  'Passwort':['Password','Mot de passe','Passwort','パスワード'],
  'Falsches Passwort.':['Incorrect password.','Mot de passe incorrect.','Falschs Passwort.','パスワードが違います。'],
  'Bitte über HTTPS öffnen.':['Please open via HTTPS.','Ouvrir via HTTPS.','Bitte über HTTPS öffne.','HTTPS で開いてください。'],

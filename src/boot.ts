@@ -1,4 +1,5 @@
 import {rain,playback,startPlayback} from './audio'
+import {warmGameImages} from './apps/gameImages'
 import {room} from './room/config'
 
 // 3.64 s impact in the recording minus 708 ms of travel in the supplied WebP.
@@ -16,6 +17,7 @@ async function finishBoot(){
     image.src=import.meta.env.BASE_URL+'room/'+file
     return image.decode()
   })
+  warmGameImages()
   const progress=screen.querySelector('span')!
   let ready=false
   void Promise.allSettled([...frames,doorFile]).then(()=>{ready=true})

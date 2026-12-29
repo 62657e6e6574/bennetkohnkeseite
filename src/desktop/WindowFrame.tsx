@@ -2,6 +2,7 @@ import {useLocal} from '../useLocal'
 import {useLanguage} from '../i18n'
 import {useRef,useState,useLayoutEffect,type PointerEvent} from 'react'
 import {apps,type App,type Controls} from '../apps/registry'
+import {phone} from './Display'
 import {Content} from '../apps/Content'
 
 type Props={app:App,controls:Controls,index:number,active:boolean,hidden:boolean,
@@ -13,13 +14,20 @@ export function WindowFrame({app,controls,index,active,hidden,zoom,setZoom,block
   const {t}=useLanguage()
   const spec=apps[app]
   const ref=useRef<HTMLElement>(null)
-  const [saved,remember]=useLocal<{x:number,y:number,w:number,h:number}|null>('frame:'+app,null)
+  const [saved,remember]=useLocal<{x:number,y:number,w:number,h:number}|null>((phone.matches?'phoneFrame:':'frame:')+app,null)
   const [bounds,measure]=useState({W:0,H:0})
-  const offset=useRef((index%5)*19).current
+  const slot=useRef(index%5).current
+  const offset=slot*19
   const {W,H}=bounds
   const initialWidth=app==='player'?Math.min(spec.width,Math.max(310,W*.55)):spec.width
-  const w=Math.min(saved?.w??initialWidth,W),h=Math.min(saved?.h??spec.height,H)
-  const box={w,h,x:clamp(saved?.x??((W-w)/2+(app==='player'?0:offset)),W-w),y:clamp(saved?.y??((H-h)*.36+offset),H-h)}
+  const compact=phone.matches
+  const width=compact?Math.max(304,Math.min(spec.width*.76,W*.55)):initialWidth
+  const height=compact?Math.max(182,Math.min(spec.height*.77,H*.87)):spec.height
+  const w=Math.min(saved?.w??width,W),h=Math.min(saved?.h??height,H)
+  // Alternate sides so the previous window's title and controls remain accessible.
+  const x=compact?(W-w)*[.08,.92,.22,.78,.5][slot]:(W-w)/2+(app==='player'?0:offset)
+  const y=compact?(H-h)*(slot%2 ? .8 : .2):(H-h)*.36+offset
+  const box={w,h,x:clamp(saved?.x??x,W-w),y:clamp(saved?.y??y,H-h)}
   useLayoutEffect(()=>{
     const area=ref.current!.parentElement!
     function fit(){
@@ -37,8 +45,8 @@ export function WindowFrame({app,controls,index,active,hidden,zoom,setZoom,block
     el.setPointerCapture(e.pointerId)
     el.onpointermove=ev=>{
       const dx=ev.clientX-e.clientX,dy=ev.clientY-e.clientY
-      remember(resize?{...box,w:Math.min(area.clientWidth-box.x,Math.max(310,box.w+dx)),
-        h:Math.min(area.clientHeight-box.y,Math.max(210,box.h+dy))}:
+      remember(resize?{...box,w:Math.min(area.clientWidth-box.x,Math.max(compact?294:310,box.w+dx)),
+        h:Math.min(area.clientHeight-box.y,Math.max(compact?180:210,box.h+dy))}:
         {...box,x:clamp(box.x+dx,area.clientWidth-box.w),y:clamp(box.y+dy,area.clientHeight-box.h)})
     }
     el.onlostpointercapture=()=>{el.onpointermove=null}

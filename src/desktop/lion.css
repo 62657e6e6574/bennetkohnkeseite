@@ -27,7 +27,34 @@ button:focus-visible {outline:2px solid #258dff;outline-offset:-2px}
 .bar button {padding:0 10px}
 .menu:nth-child(-n+2)>button {font-weight:bold}
 .menu:first-child>button {font:bold italic 16px Georgia;letter-spacing:-1.5px}
-.clock {margin-left:auto}
+.screen-mode {margin-left:auto;position:relative;flex:none;height:100%}
+.bar .screen-mode button {display:grid;place-items:center;padding:0 9px;color:#282828}
+.screen-mode svg {filter:drop-shadow(0 1px #fffb)}
+.screen-mode button:active {background:#0002}
+.screen-mode span {position:absolute;top:100%;right:-64px;width:215px;padding:10px;background:#f5f5f5;
+  border-radius:0 0 6px 6px;box-shadow:0 3px 12px #0005;font-size:12px}
+.turn-phone {outline:none;width:min(320px,86vw);margin:auto;padding:0;overflow:hidden;text-align:center;
+  color:#242424;border:1px solid #555;border-radius:7px;background:linear-gradient(#f6f6f6,#e1e1e1);
+  box-shadow:0 16px 40px #0007,inset 0 1px white;font:14px/1.45 "Lucida Grande","Helvetica Neue",sans-serif;
+  text-shadow:0 1px #fff}
+.turn-phone::backdrop {background:#1a141133;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);touch-action:none}
+.turn-phone header {background:linear-gradient(#f7f7f7,#bcbcbc);border-bottom:1px solid #888;line-height:28px;font-weight:600;font-size:13px}
+.turn-phone div {padding:17px 23px 23px}
+.turn-phone svg {color:#485360;filter:drop-shadow(0 1px white)}
+.turn-phone p {margin:6px 0 0;text-wrap:balance}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+  .desktop .frame:not(.full) .title {height:29px;font-size:12px}
+  .frame:not(.full) .lights {gap:10px;left:7px}
+  .frame:not(.full) .lights button {width:16px;height:16px}
+  .frame:not(.full) .lights button:before {inset:-5px}
+  .desktop .bar {font-size:12px}
+  .desktop .bar button {padding-inline:6px}
+  .desktop .screen-mode button {min-width:36px}
+  .desktop .archive .split aside {min-width:110px;font-size:11px}
+  .desktop .grid button {width:100px;height:80px}
+  .desktop .grid span {max-width:98px}
+}
+@media(max-width:540px){.menu:nth-child(3){display:none}}
 .bar button[aria-expanded=true],.popup button:hover,.clock:active {
   background:linear-gradient(#5f98f8,#1756c3);color:white;text-shadow:0 -1px #0004
 }

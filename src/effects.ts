@@ -1,3 +1,4 @@
+import {audioOutput} from './audioContext'
 import clips from './clips.json'
 import type {App} from './apps/registry'
 
@@ -18,7 +19,7 @@ let volume=0.6
 async function prepare(){
   if(!window.AudioContext)return
   try{
-    context=new AudioContext({latencyHint:'interactive'})
+    context=audioOutput()
     master=context.createGain()
     master.gain.value=volume*uiLevel
     master.connect(context.destination)
@@ -34,13 +35,6 @@ async function prepare(){
 }
 void prepare()
 
-function unlock(){
-  if(context?.state==='suspended')void context.resume()
-}
-for(const action of ['pointerdown','keydown','touchend','click']){
-  document.addEventListener(action,unlock,true)
-}
-
 export function setEffectsVolume(percent:number){
   volume=percent/100
   if(master&&context)master.gain.setTargetAtTime(volume*uiLevel,context.currentTime,.008)
@@ -48,9 +42,14 @@ export function setEffectsVolume(percent:number){
 
 export function playEffect(name:Effect|keyof typeof samples,channel:string=name){
   if(!buffer||!context||!master||!volume)return
-  unlock()
-  // Never queue delayed hover sounds behind a browser autoplay restriction.
-  if(context.state!=='running')return
+  // Let the first tap finish resuming audio, without replaying stale effects.
+  if(context.state!=='running'){
+    const at=performance.now()
+    void context.resume().then(()=>{
+      if(context?.state==='running'&&performance.now()-at<180)playEffect(name,channel)
+    }).catch(()=>{})
+    return
+  }
   const reorder=channel==='reorder'
   const now=context.currentTime
   // Space out crossings even when one pointer event skips multiple slots.

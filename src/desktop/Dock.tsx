@@ -1,6 +1,6 @@
 import {MailIcon} from '../apps/MailIcon'
 import {useLayoutEffect,useRef,useState,type CSSProperties,type PointerEvent} from 'react'
-import {apps,order,type App,type Controls} from '../apps/registry'
+import {apps,order,launchProgram,type App,type Controls} from '../apps/registry'
 import {LionIcon} from '../apps/LionIcon'
 import {playEffect} from '../effects'
 import {useLanguage} from '../i18n'
@@ -25,7 +25,7 @@ function normalise(layout:DockItem[],media:boolean):DockItem[]{
 
 export function Dock({layout,save,stack,controls:c}:Props){
   const {t}=useLanguage()
-  const items=normalise(layout,!!c.recording)
+  const items=normalise(layout,!!c.recording||stack.includes('media'))
   const [hover,point]=useState(-10)
   const drag=useRef<Drag|null>(null)
   const [motion,move]=useState<{from:number,to:number,dx:number,widths:number[]}|null>(null)
@@ -117,7 +117,10 @@ export function Dock({layout,save,stack,controls:c}:Props){
       const title=a==='mail'?'Mail':t(apps[a].name)
       return <button data-app={a} key={a} aria-label={title} className={a} data-open={a!=='mail'&&stack.includes(a)}
         data-held={held} style={style}
-        onPointerDown={e=>begin(e,i)} onPointerMove={slide} onPointerUp={e=>finish(e)}
+        onPointerDown={e=>{
+          if(e.pointerType==='touch')playEffect('hover')
+          begin(e,i)
+        }} onPointerMove={slide} onPointerUp={e=>finish(e)}
         onPointerCancel={e=>finish(e,true)} onLostPointerCapture={e=>finish(e,true)}
         onPointerEnter={e=>{
           if(!drag.current&&e.pointerType==='mouse'&&hover!==i){
@@ -126,8 +129,7 @@ export function Dock({layout,save,stack,controls:c}:Props){
           }
         }} onClick={e=>{
           if(e.detail&&skipClick.current)return
-          if(a==='mail')window.open('mailto:kontakt@b3nn3t.com','_blank','noopener,noreferrer')
-          else c.open(a)
+          launchProgram(a,c.open)
         }}>
         <span className="tip">{title}</span>
         <span className="reflection" aria-hidden="true">{icon}</span>

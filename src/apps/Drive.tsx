@@ -47,7 +47,9 @@ function DiscSurface({cover,playing,braking}:{cover:string,playing:boolean,braki
     frame=requestAnimationFrame(ramp)
     return ()=>cancelAnimationFrame(frame)
   },[playing,braking])
-  return <div ref={face} className="album playing-disc" style={discFace(cover)} data-playing={playing}/>
+  return <div ref={face} className="playing-disc" data-playing={playing}>
+    <div className="disc-print" style={discFace(cover)}/>
+  </div>
 }
 
 // All parts share the spindle centre, including the removable disc.

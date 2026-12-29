@@ -52,9 +52,35 @@
 .disc-seat {position:absolute;inset:0}
 .disc-seat:where([data-inserting=true]) {animation:seat-disc .43s ease-out}
 @keyframes seat-disc {from{transform:translateY(-12%) scale(1.08);opacity:.3}to{transform:none;opacity:1}}
-.playing-disc {position:absolute;inset:2%;}
+/* All radii are measured from the spindle to the physical edge. */
+.playing-disc {position:absolute;inset:2%;border-radius:50%;
+  box-shadow:0 1px 3px #17171770,inset 0 0 0 1px #ffffff9c;
+  background:radial-gradient(circle closest-side,transparent 59%,#fff1 92%,#fff6 98%,#25293170 99%,#fffc 100%)}
+.disc-print {position:absolute;inset:0;background:center/cover no-repeat;
+  --ink:radial-gradient(circle closest-side,transparent 18.3%,black 18.8% 97.6%,transparent 98%);
+  -webkit-mask-image:var(--ink);mask-image:var(--ink)}
+/* Fine ink texture rotates with the printed label, even as the motor coasts. */
+.disc-print::before {content:"";position:absolute;inset:0;
+  background:url('./ink-grain.svg') repeat 0 0/112px 112px;opacity:.135}
+.playing-disc::before,.playing-disc::after {content:"";position:absolute;inset:0;border-radius:50%}
+.playing-disc::before {
+  background:conic-gradient(from var(--disc-angle),#f7b668,#f3ff9d 8deg,#6decd8 15deg,#7494ff 23deg,#b76aff 30deg,
+    transparent 37deg 69deg,#ff808c 78deg,#ffe584 87deg,#80ffe0 95deg,#86adff 103deg,transparent 112deg 160deg,
+    #b890f8 174deg,#6deaff 186deg,#adff8c 194deg,#ffb471 203deg,transparent 214deg 259deg,
+    #ff95c5 272deg,#ffeb81 280deg,#61edef 292deg,transparent 302deg 350deg,#f7b668);
+  --foil:radial-gradient(circle closest-side,transparent 97.25%,black 97.8% 98.15%,transparent 98.85%);
+  -webkit-mask-image:var(--foil);mask-image:var(--foil);opacity:.86}
+.playing-disc::after {
+  background:radial-gradient(circle closest-side,transparent 11.8%,#252c3666 12.2%,#fffe 12.8%,#abaeb6a6 13.3%,
+    #ffffff80 14%,#e6e9ef75 16.8%,#fff9 17.4%,#59637199 18.1%,#fff9 18.5%,transparent 19%),
+    conic-gradient(from var(--disc-angle),#fff9,transparent 20%,#e1efff99 41%,transparent 51%,#fff8 72%,transparent 85%,#fff9);
+  --plastic:radial-gradient(circle closest-side,transparent 11.4%,black 12% 18.6%,transparent 19.2%);
+  -webkit-mask-image:var(--plastic);mask-image:var(--plastic)}
+.disc-seat::before {content:"";position:absolute;inset:2%;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle closest-side,transparent 97%,#fff1 98%,#0005 99.4%,#fff8);
+  box-shadow:inset 0 1px 1px #fffb}
 
-.hub {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;border-radius:50%;
+.hub {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:11.6%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,#111 0 9%,#999 10%,#151519 14% 38%,transparent 40% 54%,#19191b 55% 62%,#555 64%,#111 68%),
   repeating-conic-gradient(#272830 0 40deg,#aaa 41deg 45deg);box-shadow:1px 2px 4px #000b}
 

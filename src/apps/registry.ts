@@ -11,7 +11,13 @@ export const apps = {
   trash: {name:'Papierkorb',width:530,height:340}
 }
 export type App = keyof typeof apps
-export const order:App[] = (Object.keys(apps) as App[]).filter(a=>a!=='media')
+const registered=Object.keys(apps) as App[]
+export const order=registered.filter(a=>a!=='media') as App[]
+export const programs:(App|'mail')[]=[...registered.filter(a=>a!=='trash'),'mail']
+export function launchProgram(id:App|'mail',open:(a:App)=>void){
+  if(id==='mail')window.open('mailto:kontakt@b3nn3t.com','_blank','noopener,noreferrer')
+  else open(id)
+}
 export type Note = {id:number,body:string,deleted:boolean,location?:Disc}
 import type {Disc,Album} from './discs'
 export type Controls = {
