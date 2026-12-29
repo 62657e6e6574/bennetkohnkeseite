@@ -30,7 +30,8 @@ export function useCursor(name:Cursor){
     const [x,y]=hotspots[name]
     const root=document.documentElement.style
     const durations=animations[name]
-    const base=cursorBase+basename(name)
+    // CSS resolves relative URLs against the bundled stylesheet in /assets/.
+    const base=new URL(cursorBase+basename(name),document.baseURI).href
     root.setProperty('--pointer','var(--pointer-image) '+x+' '+y+', auto')
     let timer:number
     function paint(frame:number){

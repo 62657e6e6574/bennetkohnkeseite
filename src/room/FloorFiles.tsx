@@ -76,6 +76,7 @@ function MovableFile({c,date,bytes,audioFile,folderId,fileId,summary,reorder,arc
   </span>
   const draggedClick=useRef(false)
   const activate={
+    onContextMenu:(e:React.MouseEvent)=>{if(matchMedia('(pointer:coarse)').matches)e.preventDefault()},
     onKeyDown:(e:React.KeyboardEvent)=>{if(folderId&&e.key==='ArrowRight')openItem?.()},
     onDoubleClick:()=>{if(!draggedClick.current)openItem?.()},
     onClick:(e:React.MouseEvent)=>{if(!e.detail||(!draggedClick.current&&matchMedia('(pointer:coarse)').matches))openItem?.()}
@@ -96,10 +97,14 @@ function MovableFile({c,date,bytes,audioFile,folderId,fileId,summary,reorder,arc
     draggedClick.current=false
     const file=e.currentTarget,copy=ghost.current!
     const drawer=archive?file.closest<HTMLElement>('.frame'):null
-    file.dataset.pointer="true"
-    file.onblur=()=>{delete file.dataset.pointer}
-    file.focus({preventScroll:true})
-    select(true)
+    const touch=e.pointerType==='touch'
+    function mark(){
+      file.dataset.pointer="true"
+      file.onblur=()=>{delete file.dataset.pointer}
+      file.focus({preventScroll:true})
+      select(true)
+    }
+    if(!touch)mark()
     const plane=document.querySelector<HTMLElement>('.floor-files')!
     const floor=plane.getBoundingClientRect()
     const diameter=plane.querySelector('.file-measure')!.getBoundingClientRect().width
@@ -159,9 +164,32 @@ function MovableFile({c,date,bytes,audioFile,folderId,fileId,summary,reorder,arc
       if(slot)slot.dataset.slot=file.compareDocumentPosition(slot)&Node.DOCUMENT_POSITION_FOLLOWING?'after':'before'
       highlight(slot?null:hit(ev))
     }
+    // Leave native Finder scrolling intact until a stationary finger arms the drag.
+    let ready=!touch,hold=0
+    const preventScroll=(ev:TouchEvent)=>{
+      if(ready&&ev.cancelable)ev.preventDefault()
+    }
+    if(touch){
+      file.addEventListener('touchmove',preventScroll,{passive:false})
+      hold=window.setTimeout(()=>{
+        if(!file.isConnected||!file.hasPointerCapture(e.pointerId))return
+        ready=true
+        draggedClick.current=true
+        file.dataset.held='true'
+        mark()
+      },1000)
+    }
     file.setPointerCapture(e.pointerId)
     file.onpointermove=ev=>{
+      if(ev.pointerId!==e.pointerId)return
       const dx=ev.clientX-startX,dy=ev.clientY-startY
+      if(!ready){
+        if(Math.hypot(dx,dy)>8){
+          clearTimeout(hold)
+          draggedClick.current=true
+        }
+        return
+      }
       if(!dragged&&Math.hypot(dx,dy)<4)return
       if(!dragged){
         draggedClick.current=dragged=true
@@ -178,6 +206,11 @@ function MovableFile({c,date,bytes,audioFile,folderId,fileId,summary,reorder,arc
       track(ev)
     }
     function finish(ev:globalThis.PointerEvent){
+      if(ev.pointerId!==e.pointerId)return
+      clearTimeout(hold)
+      file.removeEventListener('touchmove',preventScroll)
+      delete file.dataset.held
+      if(ev.type==='pointercancel')draggedClick.current=true
       file.onpointermove=file.onpointerup=file.onlostpointercapture=file.onpointercancel=null
       clearTimeout(scrollTimer)
       highlight(null)

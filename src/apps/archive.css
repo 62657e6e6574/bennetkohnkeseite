@@ -54,7 +54,7 @@
 .shelf.rows [data-slot=before] {box-shadow:inset 0 2px #387fde}
 .shelf.rows [data-slot=after] {box-shadow:inset 0 -2px #387fde}
 
-.shelf .archive-folder {touch-action:none;-webkit-touch-callout:none}
+.shelf .archive-folder {touch-action:pan-y;-webkit-touch-callout:none}
 .desktop-disc[data-drop=yes] {box-shadow:0 0 0 2px #6397d9}
 .desktop-disc .folder-icon {position:absolute;width:82%;left:9%;top:22%;margin:0}
 

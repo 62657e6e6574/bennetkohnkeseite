@@ -1,3 +1,4 @@
+import {phoneMusicGain} from '../phone'
 import type {Album} from './discs'
 import data from './trackInfo.json'
 
@@ -21,7 +22,7 @@ export function amplitude(track:Track,volume:number,level:number){
   const base=10**(-12/20)
   const knee=.6
   const master=input<=knee?input*base:knee*base+(ceiling-knee*base)*(input-knee)/(1-knee)
-  return Math.min(1,master*10**(correction/20))
+  return Math.min(1,master*phoneMusicGain*10**(correction/20))
 }
 export function performers(id:Album,track:Track){
   if(id==='ritter')return ['und der wind']

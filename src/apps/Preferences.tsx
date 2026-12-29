@@ -1,3 +1,4 @@
+import {phone,phoneUiGain} from '../phone'
 import {Confirm} from './Confirm'
 import {useState} from 'react'
 import editions from '../../editions.json'
@@ -13,7 +14,7 @@ function preview(value:number){
   const note=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime
   note.frequency.value=660
   gain.gain.setValueAtTime(0,now)
-  gain.gain.linearRampToValueAtTime(value/1000,now+.012)
+  gain.gain.linearRampToValueAtTime(phoneUiGain*value/1000,now+.012)
   gain.gain.exponentialRampToValueAtTime(.0001,now+.26)
   note.connect(gain).connect(audio.destination)
   note.start(now)
@@ -70,7 +71,7 @@ export function Preferences({c}:{c:Controls}){
         {languages.map((name,i)=><option key={name} value={i}>{name}</option>)}
       </select></label>
     </fieldset>
-    <fieldset>
+    {!phone.matches&&<fieldset>
       <legend>{t('Mauszeiger')}</legend>
       <div className="cursor-picker">
         <select aria-label={t('Mauszeiger')} value={c.cursor} onChange={e=>c.setCursor(e.target.value as Cursor)}>
@@ -82,7 +83,7 @@ export function Preferences({c}:{c:Controls}){
           </svg>{t('Herunterladen')}
         </a>
       </div>
-    </fieldset>
+    </fieldset>}
     </div>}
   </div>
 }

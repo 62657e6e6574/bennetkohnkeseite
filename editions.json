@@ -106,5 +106,8 @@
   {"version":"1.01.03","change":"Handy-Querformat nach dem Start, kompakte Fenster, Vollbildknopf und gemeinsame Audioausgabe","digest":"f7c930572a058b145f2727736e8e065a8c3c4534622a3064aca316f770fc4af8"},
   {"version":"1.01.04","change":"Transparente CD-Ringe, schimmernde Kante, Druckkörnung und einheitliche Vollbildpfeile","digest":"61e7da098b11e3fada4bb6d9c1af746c8dc19042ce6fd655ec05fc99afe73d09"},
   {"version":"1.01.05","change":"Handyansicht, mobile Lautstärke −20 dB, Safari-Web-App und transparente Icons","digest":"e7eab4b6c32ae39fc1344843765977b4019eaeb414131b97e0e9052c452bfb91"},
-  {"version":"1.01.06","change":"Handy-Pegel für Bedientöne −5 dB und für Medien −15 dB","digest":"0700c209b5312130c13b39b5f249fd2c21fa679b628eae63ca0acae2e5529ce1"}
+  {"version":"1.01.06","change":"Handy-Pegel für Bedientöne −5 dB und für Medien −15 dB","digest":"0700c209b5312130c13b39b5f249fd2c21fa679b628eae63ca0acae2e5529ce1"},
+  {"version":"1.01.07","change":"Touch-Scrollen und Halten, mobile Tonbalance, CD-Ansicht, Dock, Vollbildhinweis und Laptop-Mauszeiger","digest":"79a5c0b036c9f2add9547702f13d4c0a05f424c42e90651e79c34c67018e7482"},
+  {"version":"1.01.08","change":"Randlose, grössere Zimmeransicht im Handy-Vollbild mit sicheren Abständen","digest":"80a4d564b064ff60f327ea94ae024240de3916aeb4b34c86c71efa613449c749"},
+  {"version":"1.01.09","change":"Dezentere CD-Körnung, besonders auf dem Handy","digest":"17372e21697594988d151c846293a14f1d479bff3b7bba683fbd28781f0d364f"}
 ]

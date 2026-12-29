@@ -1,5 +1,5 @@
 import {audioOutput} from '../audioContext'
-import {phone,phoneMediaGain} from '../phone'
+import {phone} from '../phone'
 
 // Keep native playback wherever the element honours volume changes.
 const probe=new Audio()
@@ -9,7 +9,7 @@ export const mediaBase=fixedVolume?location.origin+'/listen/':'https://medien.be
 const stages=new WeakMap<HTMLMediaElement,GainNode>()
 
 export function setMediaLevel(el:HTMLMediaElement,value:number){
-  const level=value*phoneMediaGain
+  const level=Math.min(1,value)
   if(fixedVolume){
     let stage=stages.get(el)
     if(!stage){

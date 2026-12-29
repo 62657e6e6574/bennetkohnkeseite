@@ -1,4 +1,3 @@
-import {phoneMediaGain} from './phone'
 import {audioOutput} from './audioContext'
 // The room ambience should not compete with the CD for the lock screen.
 // Decode two short sections at a time rather than keeping 12 minutes of stereo PCM.
@@ -10,7 +9,7 @@ let whole:ArrayBuffer|undefined
 let ctx:AudioContext|undefined,output:GainNode|undefined
 let finished=false
 let started:number|undefined
-let level=.6*phoneMediaGain
+let level=.6
 async function section(context:AudioContext,frame:number){
   // Include preceding frames for the MP3 bit reservoir, skipping them on playback.
   const lead=frame?10:0
@@ -54,7 +53,7 @@ export const rain={
   get paused(){return ctx?.state!=='running'},
   get ended(){return finished},
   set volume(value:number){
-    level=value*phoneMediaGain
+    level=value
     if(output&&ctx)output.gain.setTargetAtTime(level,ctx.currentTime,.01)
   },
   pause(){void ctx?.suspend()},

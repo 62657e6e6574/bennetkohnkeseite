@@ -1,3 +1,5 @@
+import {phone} from '../phone'
+import memoLoudness from './memoLoudness.json'
 import {mediaBase,setMediaLevel,releaseMedia} from './mediaBase'
 import {useId,useLayoutEffect,useRef,useState} from 'react'
 import {useLocal} from '../useLocal'
@@ -25,8 +27,11 @@ export function MediaPlayer({item,volume}:{item:Recording,volume:number}){
   }
   useLayoutEffect(()=>{
     const el=audio.current!
-    setMediaLevel(el,volume*level/10000)
-  },[volume,level])
+    // Match the music at the default 60% × 60%, limiting boosts of quiet ambience.
+    const loudness=(memoLoudness as Record<string,number>)[item.file]??-24
+    const trim=phone.matches ? 10**(Math.min(8,-25-loudness)/20) : 1
+    setMediaLevel(el,volume*level/10000*trim)
+  },[volume,level,item.file])
   useLayoutEffect(()=>{
     const el=audio.current!
     play()

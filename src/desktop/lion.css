@@ -145,7 +145,10 @@ button:focus-visible {outline:2px solid #258dff;outline-offset:-2px}
 .windows {position:absolute;inset:0 0 max(0px,calc(var(--icon)*1.25 + var(--gap) - var(--lip)));pointer-events:none}
 .frame:not(.minimized){pointer-events:auto}
 @media (pointer:coarse) and (orientation:landscape){
-  .bar {padding-inline:max(8px,env(safe-area-inset-left))}
+  .bar {padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+  .desktop {--home:env(safe-area-inset-bottom,0px)}
+  .ledge {padding-bottom:calc(var(--gap) + var(--home))}
+  .windows {margin-bottom:var(--home)}
   .windows {margin-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
   .tools button,aside button {min-height:29px}
 }
@@ -171,7 +174,7 @@ button:focus-visible {outline:2px solid #258dff;outline-offset:-2px}
 /* Scale window contents separately so touch and drag coordinates stay in screen pixels. */
 @media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
   html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  .desktop {--bar:24px;--icon:min(calc(var(--size)*.71),8vw,11dvh);--lip:calc(var(--icon) + var(--gap))}
+  .desktop {--bar:24px;--icon:min(calc(var(--size)*.79),8vw,12.2dvh);--lip:calc(var(--icon) + var(--gap))}
   .desktop .frame .title {height:24px;font-size:11px}
   .desktop .frame .lights {left:6px;gap:11px}
   .desktop .frame .lights button {width:14px;height:14px}
@@ -181,7 +184,6 @@ button:focus-visible {outline:2px solid #258dff;outline-offset:-2px}
   .desktop .archive .shelf.tiles button {min-height:78px;gap:5px}
   .desktop .archive .tools {min-height:30px;padding-block:2px}
   .desktop .archive footer {height:20px}
-  .desktop .well {--diameter:min(86cqw,calc(100cqh - 22px),720px)}
   @media (max-height:260px){
     .desktop .frame[data-app=settings] .content {zoom:.63}
     .desktop .archive .shelf.tiles button {gap:2px}
