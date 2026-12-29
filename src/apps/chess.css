@@ -112,3 +112,14 @@
   .match-actions button {padding:3px}
   .match-actions button:last-child {order:0}
 }
+
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
+  @container (height < 300px) and (width >= 340px){
+    .chess .scores {display:grid;grid-template-columns:1.25fr 1fr;width:min(57%,280px);align-content:center;gap:5px 8px;padding:5px 8px}
+    .scores :is(.turn,.taken,.match-actions) {grid-column:1/-1}
+    .scores .match-actions {display:grid;grid-template-columns:1fr 1fr;padding:0}
+    .scores .match-actions button {min-height:25px}
+    .scores fieldset label {min-height:clamp(20px,12cqh,30px);gap:3px}
+    .scores fieldset legend {font-size:12px}
+  }
+}

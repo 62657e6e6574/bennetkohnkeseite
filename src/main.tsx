@@ -1,3 +1,4 @@
+import {phoneMediaGain} from './phone'
 import {useFolderAccess} from './apps/FolderAccess'
 import {cursors,defaultCursor,useCursor,type Cursor} from './desktop/cursors'
 import {recordings as catalog,useRecordings,type Recording} from './apps/recordings'
@@ -42,7 +43,7 @@ function Desktop({intro,resetAll}:{intro:boolean,resetAll:()=>void}){
     setEffectsVolume(volume)
     rain.volume=volume/100
     function apply(el:Element){
-      if(el instanceof HTMLMediaElement && !el.matches("[data-track],[data-queued],[data-recording]")){el.volume=volume/100;el.muted=volume===0}
+      if(el instanceof HTMLMediaElement && !el.matches("[data-track],[data-queued],[data-recording]")){el.volume=volume/100*phoneMediaGain;el.muted=volume===0}
     }
     document.querySelectorAll('audio,video').forEach(apply)
     const ready=(e:Event)=>apply(e.target as Element)

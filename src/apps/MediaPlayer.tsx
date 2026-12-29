@@ -1,4 +1,4 @@
-import {mediaBase} from './mediaBase'
+import {mediaBase,setMediaLevel,releaseMedia} from './mediaBase'
 import {useId,useLayoutEffect,useRef,useState} from 'react'
 import {useLocal} from '../useLocal'
 import {useLanguage} from '../i18n'
@@ -25,13 +25,12 @@ export function MediaPlayer({item,volume}:{item:Recording,volume:number}){
   }
   useLayoutEffect(()=>{
     const el=audio.current!
-    el.volume=volume*level/10000
-    el.muted=!volume||!level
+    setMediaLevel(el,volume*level/10000)
   },[volume,level])
   useLayoutEffect(()=>{
     const el=audio.current!
     play()
-    return ()=>el.pause()
+    return ()=>releaseMedia(el)
   },[])
   // The audio clock drives the fill and the playhead together, independently of timeupdate.
   useLayoutEffect(()=>{

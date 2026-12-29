@@ -1,8 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {bootFinished} from '../boot'
 import {useLanguage} from '../i18n'
-
-export const phone=matchMedia('(pointer: coarse) and (max-width: 600px), (pointer: coarse) and (max-height: 600px)')
+import {phone} from '../phone'
 
 export function LandscapeNotice(){
   const {t}=useLanguage()
@@ -60,10 +59,13 @@ export function FullscreenButton(){
   },[])
   useEffect(()=>{
     if(!hint)return
-    const timer=setTimeout(()=>showHint(false),4200)
+    const timer=setTimeout(()=>showHint(false),8500)
     return ()=>clearTimeout(timer)
   },[hint])
+  const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)
+  if(ios&&matchMedia('(display-mode: standalone)').matches)return null
   async function toggle(){
+    if(hint){showHint(false);return}
     const root=document.documentElement as HTMLElement & {webkitRequestFullscreen?:()=>void}
     try{
       if(isFull())await (doc.exitFullscreen??doc.webkitExitFullscreen!).call(doc)
@@ -80,6 +82,6 @@ export function FullscreenButton(){
           </g>)}
       </svg>
     </button>
-    {hint&&<span role="status">{t('Vollbild ist in diesem Browser nicht verfügbar.')}</span>}
+    {hint&&<span role="status">{ios?t('Ohne Safari-Leisten: Teilen → Zum Home-Bildschirm → Als Web-App öffnen. Dann über das neue Symbol starten.'):t('Vollbild ist in diesem Browser nicht verfügbar.')}</span>}
   </div>
 }

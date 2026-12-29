@@ -1,3 +1,4 @@
+import {phoneUiGain} from './phone'
 import {audioOutput} from './audioContext'
 import clips from './clips.json'
 import type {App} from './apps/registry'
@@ -12,7 +13,7 @@ let buffer:AudioBuffer|undefined
 const samples={start:'cd-start.wav',pause:'cd-pause.wav',pencil:'pencil.mp3'}
 const sounds:Partial<Record<keyof typeof samples,AudioBuffer>>={}
 // Keep interface sounds below the rain without moving the user’s volume slider.
-const uiLevel=10**(-4/20)
+const uiLevel=phoneUiGain*10**(-4/20)
 let volume=0.6
 
 // One request for the cuts. Offsets refer to samples in the 44.1 kHz master.

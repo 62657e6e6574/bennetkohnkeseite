@@ -11,7 +11,7 @@ function contents(dir){
   })
 }
 const hash=createHash('sha256')
-for(const path of ['index.html',...contents('src'),...contents('public')].sort()){
+for(const path of ['index.html',...contents('src'),...contents('functions'),...contents('public')].sort()){
   const data=readFileSync(path)
   hash.update(JSON.stringify([path,data.length])).update(data)
 }

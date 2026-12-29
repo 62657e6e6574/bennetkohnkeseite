@@ -2,7 +2,7 @@ import {useLocal} from '../useLocal'
 import {useLanguage} from '../i18n'
 import {useRef,useState,useLayoutEffect,type PointerEvent} from 'react'
 import {apps,type App,type Controls} from '../apps/registry'
-import {phone} from './Display'
+import {phone} from '../phone'
 import {Content} from '../apps/Content'
 
 type Props={app:App,controls:Controls,index:number,active:boolean,hidden:boolean,
@@ -14,15 +14,15 @@ export function WindowFrame({app,controls,index,active,hidden,zoom,setZoom,block
   const {t}=useLanguage()
   const spec=apps[app]
   const ref=useRef<HTMLElement>(null)
-  const [saved,remember]=useLocal<{x:number,y:number,w:number,h:number}|null>((phone.matches?'phoneFrame:':'frame:')+app,null)
+  const [saved,remember]=useLocal<{x:number,y:number,w:number,h:number}|null>((phone.matches?'phoneFrame2:':'frame:')+app,null)
   const [bounds,measure]=useState({W:0,H:0})
   const slot=useRef(index%5).current
   const offset=slot*19
   const {W,H}=bounds
   const initialWidth=app==='player'?Math.min(spec.width,Math.max(310,W*.55)):spec.width
   const compact=phone.matches
-  const width=compact?Math.max(304,Math.min(spec.width*.76,W*.55)):initialWidth
-  const height=compact?Math.max(182,Math.min(spec.height*.77,H*.87)):spec.height
+  const width=compact?Math.max(300,Math.min(spec.width*.74,W*(app==='games' ? .73 : .65))):initialWidth
+  const height=compact?Math.min(spec.height*.8,H*.98):spec.height
   const w=Math.min(saved?.w??width,W),h=Math.min(saved?.h??height,H)
   // Alternate sides so the previous window's title and controls remain accessible.
   const x=compact?(W-w)*[.08,.92,.22,.78,.5][slot]:(W-w)/2+(app==='player'?0:offset)

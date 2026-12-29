@@ -37,15 +37,12 @@ button:focus-visible {outline:2px solid #258dff;outline-offset:-2px}
   color:#242424;border:1px solid #555;border-radius:7px;background:linear-gradient(#f6f6f6,#e1e1e1);
   box-shadow:0 16px 40px #0007,inset 0 1px white;font:14px/1.45 "Lucida Grande","Helvetica Neue",sans-serif;
   text-shadow:0 1px #fff}
-.turn-phone::backdrop {background:#1a141133;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);touch-action:none}
+.turn-phone::backdrop {background:#1a141133;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);touch-action:none}
 .turn-phone header {background:linear-gradient(#f7f7f7,#bcbcbc);border-bottom:1px solid #888;line-height:28px;font-weight:600;font-size:13px}
 .turn-phone div {padding:17px 23px 23px}
 .turn-phone svg {color:#485360;filter:drop-shadow(0 1px white)}
 .turn-phone p {margin:6px 0 0;text-wrap:balance}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
-  .desktop .frame:not(.full) .title {height:29px;font-size:12px}
-  .frame:not(.full) .lights {gap:10px;left:7px}
-  .frame:not(.full) .lights button {width:16px;height:16px}
   .frame:not(.full) .lights button:before {inset:-5px}
   .desktop .bar {font-size:12px}
   .desktop .bar button {padding-inline:6px}
@@ -170,3 +167,29 @@ button:focus-visible {outline:2px solid #258dff;outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){.dock[data-moving=true] :is(button,.divider) {transition:none}}
 .dock[data-settling=true] :is(button,.divider) {transition:none}
 .cd-name,.dock .player .tip,.frame[data-app=player] .title,.grid [data-app=player] span {text-transform:none}
+
+/* Scale window contents separately so touch and drag coordinates stay in screen pixels. */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
+  html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .desktop {--bar:24px;--icon:min(calc(var(--size)*.71),8vw,11dvh);--lip:calc(var(--icon) + var(--gap))}
+  .desktop .frame .title {height:24px;font-size:11px}
+  .desktop .frame .lights {left:6px;gap:11px}
+  .desktop .frame .lights button {width:14px;height:14px}
+  .desktop .frame .content {zoom:.82}
+  .desktop .screen-mode span {width:265px;line-height:1.45}
+  .desktop .archive .shelf.tiles {grid-template-columns:repeat(auto-fill,minmax(97px,1fr));padding:9px;gap:5px}
+  .desktop .archive .shelf.tiles button {min-height:78px;gap:5px}
+  .desktop .archive .tools {min-height:30px;padding-block:2px}
+  .desktop .archive footer {height:20px}
+  .desktop .well {--diameter:min(86cqw,calc(100cqh - 22px),720px)}
+  @media (max-height:260px){
+    .desktop .frame[data-app=settings] .content {zoom:.63}
+    .desktop .archive .shelf.tiles button {gap:2px}
+  }
+  @media (max-height:325px){
+    .desktop .frame .content {zoom:.73}
+    .desktop .frame[data-app=games] .content {zoom:.8}
+    .desktop .archive .shelf.tiles button {min-height:min(70px,26dvh)}
+    .desktop .archive .shelf.tiles {padding-block:6px}
+  }
+}

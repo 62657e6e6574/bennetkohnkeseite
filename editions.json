@@ -104,5 +104,7 @@
   {"version":"1.01.01","change":"CDs und Sprachaufnahmen über medien.bennetkohnke.com laden","digest":"7f1ebc002ee0353c930fb02ec78b4e928bb4b7b85d2ee4350aaa73dce7552b5c"},
   {"version":"1.01.02","change":"Transparente CD-Mitte und Tab-Symbol, Schach und Laufwerk vorladen, vollständige Finder-Programme","digest":"b81628b48176d945b6b099eb2f181588b8fdd67380394e3866af737ccfa90570"},
   {"version":"1.01.03","change":"Handy-Querformat nach dem Start, kompakte Fenster, Vollbildknopf und gemeinsame Audioausgabe","digest":"f7c930572a058b145f2727736e8e065a8c3c4534622a3064aca316f770fc4af8"},
-  {"version":"1.01.04","change":"Transparente CD-Ringe, schimmernde Kante, Druckkörnung und einheitliche Vollbildpfeile","digest":"61e7da098b11e3fada4bb6d9c1af746c8dc19042ce6fd655ec05fc99afe73d09"}
+  {"version":"1.01.04","change":"Transparente CD-Ringe, schimmernde Kante, Druckkörnung und einheitliche Vollbildpfeile","digest":"61e7da098b11e3fada4bb6d9c1af746c8dc19042ce6fd655ec05fc99afe73d09"},
+  {"version":"1.01.05","change":"Handyansicht, mobile Lautstärke −20 dB, Safari-Web-App und transparente Icons","digest":"e7eab4b6c32ae39fc1344843765977b4019eaeb414131b97e0e9052c452bfb91"},
+  {"version":"1.01.06","change":"Handy-Pegel für Bedientöne −5 dB und für Medien −15 dB","digest":"0700c209b5312130c13b39b5f249fd2c21fa679b628eae63ca0acae2e5529ce1"}
 ]

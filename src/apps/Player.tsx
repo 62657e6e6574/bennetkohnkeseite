@@ -1,3 +1,4 @@
+import {setMediaLevel,releaseMedia} from './mediaBase'
 import {ids,albums,home} from './discs'
 import {amplitude,trackInfo} from './musicInfo'
 import {Drive,type Brake} from './Drive'
@@ -47,35 +48,18 @@ export function Player({c}:{c:Controls}){
   const [duration,setDuration]=useState(0)
   const [error,setError]=useState(false)
   const lastTick=useRef(0)
-  const gain=useRef<GainNode|null>(null)
   useEffect(()=>{
     const el=audio.current!
     const other=standby.current!
-    // Keep native audio on lock-screen capable devices, even if only hardware volume is available.
-    el.volume=.5
-    // Cross-origin media without CORS would be silent through a Web Audio node.
-    const local=new URL(tracks[0].src,document.baseURI).origin===location.origin
-    if(local&&el.volume===1&&window.AudioContext&&!('mediaSession' in navigator)){
-      const ctx=new AudioContext()
-      gain.current=ctx.createGain()
-      ctx.createMediaElementSource(el).connect(gain.current).connect(ctx.destination)
-    }
     return ()=>{
       starting.current=false
       motorTail.current?.()
-      el.pause()
-      other.pause()
-      const ctx=gain.current?.context
-      gain.current=null
-      if(ctx&&ctx instanceof AudioContext)void ctx.close()
+      releaseMedia(el)
+      releaseMedia(other)
     }
   },[id])
   useEffect(()=>{
-    const el=audio.current!
-    const levelGain=amplitude(track,c.volume,level)
-    if(gain.current)gain.current.gain.value=levelGain
-    else el.volume=levelGain
-    el.muted=!c.volume||!level
+    setMediaLevel(audio.current!,amplitude(track,c.volume,level))
   },[c.volume,level,id,track,audio])
   useEffect(()=>{
     setError(false)
@@ -108,8 +92,7 @@ export function Player({c}:{c:Controls}){
       changeTrack(index+1,true)
       return
     }
-    queued.volume=amplitude(next,c.volume,level)
-    queued.muted=current.muted
+    setMediaLevel(queued,amplitude(next,c.volume,level))
     // On devices that only allow the user-activated element, continue on that element.
     void queued.play().then(()=>{
       if(!queued.isConnected||queued.paused||!current.ended){
@@ -133,7 +116,7 @@ export function Player({c}:{c:Controls}){
     }else{
       select({id,index:next})
       setDuration(0)
-      el.volume=amplitude(tracks[next],c.volume,level)
+      setMediaLevel(el,amplitude(tracks[next],c.volume,level))
       el.src=tracks[next].src
     }
     setTime(0)
@@ -182,8 +165,6 @@ export function Player({c}:{c:Controls}){
           setLoop(v=>!v)
         }else if(action==='play'){
           setError(false)
-          const ctx=gain.current?.context
-          if(ctx&&ctx instanceof AudioContext)void ctx.resume()
           starting.current=true
           void el.play().catch(err=>{if(err.name!=='AbortError')setError(true)})
         }else if(action==='pause'){
