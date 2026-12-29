@@ -39,9 +39,8 @@ button:focus-visible {outline:2px solid #258dff;outline-offset:-2px}
   text-shadow:0 1px #fff}
 .turn-phone::backdrop {background:#1a141133;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);touch-action:none}
 .turn-phone header {background:linear-gradient(#f7f7f7,#bcbcbc);border-bottom:1px solid #888;line-height:28px;font-weight:600;font-size:13px}
-.turn-phone div {padding:17px 23px 23px}
+.turn-phone div {display:grid;place-items:center;padding:18px}
 .turn-phone svg {color:#485360;filter:drop-shadow(0 1px white)}
-.turn-phone p {margin:6px 0 0;text-wrap:balance}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
   .frame:not(.full) .lights button:before {inset:-5px}
   .desktop .bar {font-size:12px}

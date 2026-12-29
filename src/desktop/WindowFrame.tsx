@@ -22,9 +22,11 @@ export function WindowFrame({app,controls,index,active,hidden,zoom,setZoom,block
   const initialWidth=app==='player'?Math.min(spec.width,Math.max(310,W*.55)):spec.width
   const compact=phone.matches
   const player=compact&&app==='player'
-  const height=compact?Math.min(spec.height*.64,H*(player ? .96 : .89)):spec.height
+  const chess=compact&&app==='games'
+  const height=chess?Math.min(spec.height*.78,H*.98):compact?Math.min(spec.height*.64,H*(player ? .96 : .89)):spec.height
   // On short phones leave room for the title, controls and rim above the half disc.
   const width=player?Math.min(spec.width*.62,Math.max(225,(height-74)/.45)):
+    chess?Math.min(spec.width*.76,W*.74):
     compact?Math.max(240,Math.min(spec.width*.62,W*.60)):initialWidth
   const w=Math.min(saved?.w??width,W),h=Math.min(saved?.h??height,H)
   // Alternate sides so the previous window's title and controls remain accessible.

@@ -28,7 +28,7 @@ export function LandscapeNotice(){
       dialog.close()
     }
   },[])
-  return <dialog className="turn-phone" ref={panel} aria-labelledby="turn-title" aria-describedby="turn-info" onCancel={e=>e.preventDefault()}>
+  return <dialog className="turn-phone" ref={panel} aria-labelledby="turn-title" onCancel={e=>e.preventDefault()}>
     <header id="turn-title">{t('Bitte Gerät drehen')}</header>
     <div>
       <svg viewBox="0 0 64 64" width="62" height="62" aria-hidden="true">
@@ -37,7 +37,6 @@ export function LandscapeNotice(){
           <path transform="translate(64 0) scale(-1 1)" d="M15 20a19 19 0 0 1 34 0m-1-10 1 10-10-2"/>
         </g><circle cx="54" cy="42" r="1.6" fill="currentColor"/>
       </svg>
-      <p id="turn-info">{t('Diese Website ist für das Querformat gemacht. Dreh dein Handy, um fortzufahren.')}</p>
     </div>
   </dialog>
 }

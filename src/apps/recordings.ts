@@ -1,6 +1,6 @@
 import type {Disc} from './discs'
 import {useLocal} from '../useLocal'
-import {voiceFolder} from './folders'
+import {voiceFolder,migrateFolder} from './folders'
 
 export type Recording={id:string,title:string,date:string,file:string,peaks:number[],folder?:string}
 export const recordings:Recording[]=[
@@ -180,7 +180,7 @@ export const recordings:Recording[]=[
 export function useRecordings(){
   const [locations,set]=useLocal<Record<string,Disc>>('recordings',{})
   return {
-    location:(r:Recording):Disc=>locations[r.id]??{place:'archive',origin:'archive',folder:r.folder??voiceFolder,x:.5,y:.5},
+    location:(r:Recording):Disc=>locations[r.id]?{...locations[r.id],folder:migrateFolder(locations[r.id].folder)}:{place:'archive',origin:'archive',folder:r.folder??voiceFolder,x:.5,y:.5},
     move:(r:Recording,value:Disc)=>set(prev=>({...prev,[r.id]:value})),
     full:recordings.some(r=>locations[r.id]?.place==='trash')
   }
