@@ -56,7 +56,6 @@
 
 .shelf .archive-folder {touch-action:pan-y;-webkit-touch-callout:none}
 .desktop-disc[data-drop=yes] {box-shadow:0 0 0 2px #6397d9}
-.desktop-disc .folder-icon {position:absolute;width:82%;left:9%;top:22%;margin:0}
 
 .shelf.rows {container-type:inline-size}
 .shelf.rows button>i {flex-shrink:0}

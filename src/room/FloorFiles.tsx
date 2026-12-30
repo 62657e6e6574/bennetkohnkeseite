@@ -10,7 +10,7 @@ import {createPortal,flushSync} from 'react-dom'
 import {useLanguage} from '../i18n'
 import type {Controls,Note} from '../apps/registry'
 import {playEffect} from '../effects'
-import './floor.css'
+import './FloorFiles.css'
 
 const bound=(v:number,r:number)=>Math.min(1-r,Math.max(r,v))
 export function FloorFiles({c}:{c:Controls}){
@@ -39,9 +39,11 @@ function formatBytes(bytes:number){
 
 export function AudioFile({item,...props}:FileProps&{item:Recording}){
   const {c}=props
-  return <MovableFile {...props} audioFile date={item.date} bytes={sizes[item.file]} fileId={'audio:'+item.id} label={item.title} summary={item.title+' · '+item.date+' · MP3'}
+  return <MovableFile {...props} audioFile date={item.date} bytes={sizes[item.file]} fileId={'audio:'+item.id} label={item.title} summary={item.video?[item.title+' · '+item.date+' · MP4',item.video.artist,'Video',...item.video.crew,'Musik',...item.video.music].join('\n'):item.title+' · '+item.date+' · MP3'}
     initialFolder={item.folder??voiceFolder} location={c.recordings.location(item)} save={value=>c.recordings.move(item,value)}
-    openItem={()=>c.openRecording(item)} face={<i className="disc-case audio-sheet"><img src={import.meta.env.BASE_URL+'lion/mp3.png'} alt="" draggable={false}/></i>}/>
+    openItem={()=>c.openRecording(item)} face={
+      <img src={import.meta.env.BASE_URL+'lion/media-file.svg#'+(item.video?'film':'audio')} alt="" draggable={false}/>
+    }/>
 }
 export function DiscFile({id,...props}:FileProps&{id:Album}){
   const album=albums[id]
@@ -71,8 +73,10 @@ function MovableFile({c,date,bytes,audioFile,folderId,fileId,summary,reorder,arc
   const empty=disc.place==='player'
   const label=empty?'leerhülle':name
   const suffix=openItem?-1:label.lastIndexOf(' [')
+  const filename=audioFile?<>{label.slice(0,-7)}<wbr/><bdi style={{whiteSpace:'nowrap',textTransform:'none'}}>{label.slice(-7)}</bdi></>:label
+  const tile=<i className={folderId?'disc-case':audioFile?'disc-case file-glass audio-sheet':'disc-case file-glass'}>{face}</i>
   const caption=<span className={audioFile?"disc-label recording-title":"disc-label"} data-album={openItem?undefined:label}>
-    {suffix<0?label:<><span>{label.slice(0,suffix)}</span>{label.slice(suffix)}</>}
+    {suffix<0?filename:<><span>{label.slice(0,suffix)}</span>{label.slice(suffix)}</>}
   </span>
   const draggedClick=useRef(false)
   const activate={
@@ -270,16 +274,16 @@ function MovableFile({c,date,bytes,audioFile,folderId,fileId,summary,reorder,arc
   }
   return <>
     {archive?<button type="button" className={folderId?'archive-folder':audioFile?'archive-audio':'archive-disc'} data-folder={hidden?undefined:folderId} data-file={fileId} data-album={openItem?undefined:label} {...activate} hidden={hidden&&!moving} data-travelling={hidden&&moving} aria-label={label} title={summary??label} data-empty={empty||undefined} onPointerDown={grab} style={{opacity:moving?.25:1}}>
-      {openItem?face:<i className="disc-case">{face}</i>}<span data-size={empty?name:undefined}>{empty?<b>{label}</b>:label}</span>
+      {tile}<span data-size={empty?name:undefined}>{empty?<b>{label}</b>:filename}</span>
       {date&&<><small className="file-date">{date.length===8?date.slice(0,6)+'20'+date.slice(6):date}</small>
         <small className="file-size">{bytes===undefined?'—':formatBytes(bytes)}</small></>}
     </button>:<button type="button" aria-label={label} title={summary??label} className="desktop-disc" data-folder={folderId} {...activate}
         data-selected={selected} onFocus={()=>select(true)} onBlur={()=>select(false)}
         style={{pointerEvents:moving?'none':undefined,left:'clamp(var(--radius), '+disc.x*100+'%, 100% - var(--radius))',
           top:'clamp(var(--radius), '+disc.y*100+'%, 100% - var(--radius) - 17px)',opacity:moving?0:1}}
-        data-empty={empty||undefined} onPointerDown={grab}>{face}{caption}</button>}
+        data-empty={empty||undefined} onPointerDown={grab}>{tile}{caption}</button>}
     {createPortal(<>
-      <div ref={ghost} className="desktop-disc flight" data-selected="true" aria-hidden="true" style={{visibility:moving?'visible':'hidden'}}>{face}{caption}</div>
+      <div ref={ghost} className="desktop-disc flight" data-selected="true" aria-hidden="true" style={{visibility:moving?'visible':'hidden'}}>{tile}{caption}</div>
       {warning&&<dialog className="file-alert" ref={node=>{if(node&&!node.open)node.showModal()}}
         onClose={()=>warn(false)} aria-labelledby="file-message">
         <div className="title"><div className="lights">

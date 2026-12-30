@@ -42,7 +42,7 @@ export function Archive({c,folder,navigate,query,search,children}:Props){
   const match=(path:string,title:string)=>!c.access.unlocked&&c.access.protectedPath(path)?false:query.trim()?
     title.toLowerCase().includes(query.trim().toLowerCase())&&(folder!=='Notizen'||path==='Notizen'):path===folder
   const audio=recordings.filter(r=>c.recordings.location(r).place==='archive')
-  const sounds=audio.filter(r=>match(c.recordings.location(r).folder!,r.title+' '+r.date+' .mp3'))
+  const sounds=audio.filter(r=>match(c.recordings.location(r).folder!,r.title+' '+r.date+(r.video?' '+r.video.artist:'')))
   const files=ids.filter(id=>casePlace(c.discs[id])==='archive')
   const notes=c.notes.filter(n=>!n.deleted&&n.location?.place!=='floor')
   const visible=files.filter(id=>match(c.discs[id].folder??albums[id].folder,[albums[id].title,c.discs[id].place==='player'?'leerhülle':'',...albums[id].tracks.map(track=>track.title)].join(" ")))

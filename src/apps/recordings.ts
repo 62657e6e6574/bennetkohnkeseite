@@ -1,9 +1,10 @@
+import {musicVideos,type VideoInfo} from './musicVideos'
 import type {Disc} from './discs'
 import {useLocal} from '../useLocal'
 import {voiceFolder,migrateFolder} from './folders'
 
-export type Recording={id:string,title:string,date:string,file:string,peaks:number[],folder?:string}
-export const recordings:Recording[]=[
+export type Recording={id:string,title:string,date:string,file:string,peaks:number[],folder?:string,video?:VideoInfo}
+const memos:Recording[]=[
   {id:'suicafreund',title:'suicafreund',date:'27.12.26',file:'suicafreund-2026-12-27.mp3',
     peaks:[60,86,89,38,40,38,93,40,42,63,57,46,71,66,67,87,74,82,83,70,73,74,91,70,84,79,81,79,94,94,69,63,64,60,60,58,61,80,76,57,67,54,55,58,62,59,48,62,72,62,65,71,72,68,69,71,88,96,76,75,68,69,70,71,96,80,76,79,78,94,59,60,69,58,56,61,72,71,67,71,75,75,78,82,84,82,73,79,77,72,67,62,78,58,79,70,58,79,60,62,63,36,44,43,40,37,36,34,41,42]},
   {id:'freiheit',title:'freiheit',date:'27.12.26',file:'freiheit-2026-12-27.mp3',
@@ -176,6 +177,10 @@ export const recordings:Recording[]=[
     peaks:[22,43,37,66,68,59,47,32,48,26,23,37,51,45,66,49,54,51,38,54,44,43,53,35,40,45,57,60,70,46,56,60,65,41,50,54,34,40,64,57,47,47,65,63,48,56,48,48,90,96,66,56,45,37,53,63,54,43,26,32,73,70,50,43,82,94,57,40,53,54,40,28,26,64,68,41,38,37,34,33,44,66,63,56,59,52,65,50,44,43,47,55,48,60,85,60,49,49,44,37,40,45,41,34,32,33,32,31,27,21]},
   {id:'albertina',title:'albertina',date:'08.12.25',file:'albertina-2025-12-08.mp3',
     peaks:[50,67,60,69,66,75,65,66,85,54,60,84,63,62,69,62,65,64,67,76,80,70,66,76,70,90,79,74,78,65,82,96,66,86,65,57,79,79,77,54,77,63,88,80,65,61,74,68,70,79,72,80,65,56,81,94,81,72,55,75,68,70,66,69,65,68,71,76,59,75,68,78,93,95,84,75,66,71,91,88,91,83,72,78,71,79,82,67,95,89,89,100,96,76,85,83,70,84,62,58,81,88,74,83,64,73,70,81,87,97]}
+]
+export const recordings:Recording[]=[
+  ...musicVideos,
+  ...memos.map(memo=>({...memo,title:memo.title.replace(/\.mp3$/i,'')+'.mp3'}))
 ]
 export function useRecordings(){
   const [locations,set]=useLocal<Record<string,Disc>>('recordings',{})

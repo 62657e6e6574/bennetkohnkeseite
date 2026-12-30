@@ -168,7 +168,7 @@ function Desktop({intro,resetAll}:{intro:boolean,resetAll:()=>void}){
     </header>
     <div className="workspace">
       <Room controls={c} intro={intro}/>
-      <div className="windows">{windows.filter(a=>stack.includes(a)).map(a=><WindowFrame key={a} app={a} controls={c} index={stack.indexOf(a)} active={a===active}
+      <div className="windows">{windows.filter(a=>stack.includes(a)).map(a=><WindowFrame key={a==='media'&&recording?.video?'video':a} app={a} controls={c} index={stack.indexOf(a)} active={a===active}
         zoom={fullscreen===a} setZoom={value=>zoom(a,value)} blocked={!!fullscreen&&fullscreen!==a}
         hidden={hidden.includes(a)} focus={()=>open(a)} close={()=>close(a)} minimize={()=>minimize(a)}/>)}</div>
     </div>

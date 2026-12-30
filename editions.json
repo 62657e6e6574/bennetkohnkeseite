@@ -115,5 +115,10 @@
   {"version":"1.01.12","change":"Dynamischer Abstand zwischen CD und Bedienfeld auf Handy und Laptop","digest":"01f56caa56c82d226908037e59b73a91a0fe997faf4e2f895728058a43bccbc1"},
   {"version":"1.01.13","change":"Stärker mitwachsender CD-Abstand auf Handy und Laptop","digest":"f29fb04ed5d1391ae005e1546947c1db247b2d87876df718179c72cfb43554e7"},
   {"version":"1.01.14","change":"Grösseres mobiles Schachbrett und aktualisierte Bewegbild-Ordner","digest":"a79f9353c3202ed4706519918e8ddcb0a93fd101b9ff951de796802bf2a4d951"},
-  {"version":"1.01.15","change":"Querformat-Hinweis auf Titel und Handysymbol reduziert","digest":"0e232a969ab5fcddc3a7859f9652b09521ebd810846e78b14f5d7dcaa49c5df0"}
+  {"version":"1.01.15","change":"Querformat-Hinweis auf Titel und Handysymbol reduziert","digest":"0e232a969ab5fcddc3a7859f9652b09521ebd810846e78b14f5d7dcaa49c5df0"},
+  {"version":"1.01.16","change":"Neun Musikvideos im Quickplayer mit Standbildern und Credits","digest":"3cd2769791cf6593ccfacfb02d767f28dbc0ee0455696c1b799f89e3736f0706"},
+  {"version":"1.01.17","change":"MP4-Dateisymbole, randloser Quickplayer und kompakte Credits","digest":"b10e36189475fa5baf01ad6e6d50ce043f63c7cc298066cfbcce413e586c035c"},
+  {"version":"1.01.18","change":"Einheitliche Glasflächen, CD-Hüllen und MP3- und MP4-Dateisymbole","digest":"e182a3cb88275b3edbb0b139ed30000cc4e316b015cfe3f1e2798120076bd952"},
+  {"version":"1.01.19","change":"Dezente Glasflächen nur für Dateien und leichte Abdunklung bei Auswahl","digest":"647127bf48fcadb2f5c1ab4aa6a7f2769eb2b6181dfd1dfa0defb8e1d6520a54"},
+  {"version":"1.01.20","change":"kinderleicht – Sophie Lou Meyer als Stimme","digest":"6f4fe2afcdcdcc499c05b9e348236272421c1834d067c5bb8ae8b7b3343db8aa"}
 ]

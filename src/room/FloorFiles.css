@@ -1,0 +1,97 @@
+.floor-files {position:absolute;inset:12.5%;--disc:min(max(33px,4cqw),55px,32cqh);--radius:calc(var(--disc) / 2);pointer-events:none}
+.album {aspect-ratio:1;background:center / cover no-repeat;border-radius:50%;
+  box-shadow:inset 0 0 0 1px #fff8,inset 0 0 0 2px #1115;filter:drop-shadow(1px 2px 2px #000a)}
+/* The cover and its reflections have a real opening over the clear tray. */
+.tray .album {
+  -webkit-mask-image:radial-gradient(circle,transparent 10%,#000 11.6%);
+  mask-image:radial-gradient(circle,transparent 10%,#000 11.6%);
+}
+.tray .album:after {content:"";position:absolute;inset:39%;border-radius:50%;
+  background:radial-gradient(circle,transparent 35%,#fff9 40%,#58667380 46%,#fff6 51%,#fff2 57%,#fff9 63%,#25354366 67%,transparent 71%)}
+.desktop-disc {position:absolute;aspect-ratio:1;box-sizing:border-box;border-radius:13%;
+  background:transparent;transition:background-color .1s}
+.desktop-disc .album {filter:saturate(.62) brightness(.82) sepia(.12) drop-shadow(0 1px 1px #221b16a8)}
+.tray .album:before,.disc-seat:after {content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from var(--disc-angle),transparent,#fffadf60 10%,transparent calc(10% + var(--disc-width)),
+    transparent 34%,#eedcff38 39%,transparent 45%,#b3ddff66 60%,transparent calc(60% + var(--disc-width)),#ffe2c544 86%,transparent)}
+.tray .album:before {border:1px solid #ddd9}
+.disc-seat:after {inset:2%;opacity:.45}
+.disc-label {position:absolute;left:50%;top:calc(100% + 1px);transform:translateX(-50%);white-space:nowrap;
+  font:500 clamp(10px,1vw,12px)/15px "Lucida Grande","Helvetica Neue",Arial,sans-serif;color:white;
+  text-shadow:0 1px 2px #000,0 0 3px #0009;text-transform:none;padding:0 4px;border-radius:4px}
+.desktop-disc[data-selected=true] .disc-label {background:#356daac9;text-shadow:0 1px 1px #0006}
+.floor-files button {transform:translate(-50%,-50%);width:var(--disc);pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
+.flight {position:fixed;z-index:200;pointer-events:none}
+.dock [data-drop=yes] .art,.grid [data-drop=yes] {filter:drop-shadow(0 0 5px #94d8ff) brightness(1.18)}
+.frame[data-drop=yes] {outline:3px solid #77b5ef}
+.file-alert {position:fixed;inset:0;margin:auto;padding:0;border:1px solid #666;border-radius:6px;background:#eee;color:#222;box-shadow:0 14px 36px #0007;width:min(305px,90vw);font:13px "Lucida Grande",Arial,sans-serif}
+.file-alert::backdrop {background:transparent}
+.file-alert .lights button:first-child {--bulb:#fa423b}
+.file-alert .lights button:disabled {--bulb:#ccc;color:transparent}
+.file-alert p {margin:0;padding:22px;text-align:center;line-height:1.45}
+.file-measure {position:absolute;visibility:hidden;width:var(--disc)}
+.shelf .archive-disc {touch-action:pan-y;-webkit-touch-callout:none}
+.disc-case {position:relative;display:grid;place-items:center;flex:none;width:72px;aspect-ratio:1;border-radius:13%;}
+.file-glass {
+  background:linear-gradient(150deg,#ffffff0d,#ffffff04);
+  box-shadow:0 1px 2px #21181210;
+  -webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);
+  transition:background-color .1s}
+.shelf button:focus > .file-glass,
+.desktop-disc[data-selected=true] > .file-glass {background-color:#110e0b1c}
+.shelf.rows .disc-case {width:28px}
+
+.disc-label {width:max-content;max-width:min(200px,45vw);text-align:center;overflow:hidden;text-overflow:ellipsis}
+.windows .frame.uncover:not(.minimized) {opacity:.12;pointer-events:none}
+.frame.uncover * {pointer-events:none}
+.desktop[data-fullscreen=true]:has(.frame.uncover) .ledge {visibility:visible}
+.shelf.tiles .archive-disc > span:last-child {font-size:11px;padding-inline:0;max-width:100%}
+.paper-file {display:block;position:relative;width:46px;aspect-ratio:.85;flex:none;background:repeating-linear-gradient(#fff7ac 0 14%,#e0cd83 14% 16%);border-top:6px solid #eed477;box-shadow:0 2px 3px #0005}
+.rows .paper-file {width:17px;border-top-width:3px}
+.archive .shelf .archive-disc:focus > span:last-child {background:#386ad4;color:white}
+
+.disc-label[data-album] {display:flex;white-space:pre}
+.disc-label[data-album] > span {overflow:hidden;text-overflow:ellipsis}
+/* Clear jewel case inside the separate glass tile. */
+.jewel {position:absolute;inset:9% 4%;border-radius:3%;box-sizing:border-box;
+  background:linear-gradient(135deg,#fff9,#a7b3bf4d 42%,#fafcff99 76%,#91a0aa66);
+  box-shadow:0 1px 2px #10172255,inset 0 0 0 1px #59616a99,inset 0 0 0 2px #fffd}
+.jewel:before {content:"";position:absolute;inset:2% auto 2% 2%;width:8%;
+  background:repeating-linear-gradient(90deg,#36434e59 0 12%,#fff9 13% 30%,transparent 31% 46%);
+  border-right:1px solid #59616a80;box-shadow:1px 0 #fff9}
+.jewel:after {content:"";position:absolute;inset:1%;border-radius:3%;
+  background:linear-gradient(var(--case-angle),transparent 16%,#fff3 17%,#fff1 32%,transparent 33% 73%,#fff2 74%,transparent 87%);
+  box-shadow:inset 0 1px #fff9,inset 0 -1px #59616a66}
+.tray {position:absolute;inset:3% 3% 3% auto;aspect-ratio:1;border-radius:50%;
+  box-shadow:inset 0 0 0 1px #303a4659,inset 0 0 0 2px #fffc,0 0 1px #fff}
+.tray:after {content:"";position:absolute;inset:39%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#f7faff99 26%,#48566166 30%,transparent 38%,#fff9 64%),repeating-conic-gradient(#68747e88 0 8deg,#fff9 9deg 24deg);
+  box-shadow:0 0 1px #344352,inset 0 0 1px white}
+.tray:not(:empty):after {inset:42.5%}
+.tray .album {position:absolute;inset:2%;filter:drop-shadow(0 1px 1px #14243288)}
+.shelf .archive-disc > span[data-size] {display:grid;grid-template-areas:"label";align-items:start}
+.shelf .archive-disc > span[data-size]:before {content:attr(data-size);visibility:hidden;grid-area:label}
+.shelf .archive-disc > span[data-size] > b {grid-area:label;font:inherit}
+
+button[data-album],.desktop-disc,.playing-disc {-webkit-tap-highlight-color:transparent}
+button[data-pointer=true]:focus {outline:none}
+
+.shelf .archive-audio {touch-action:pan-y;-webkit-touch-callout:none}
+.desktop-disc .disc-case {position:absolute;inset:0;width:100%}
+.disc-case .folder-icon {width:82%;margin:5% 0 0}
+.disc-case .paper-file {width:61%;box-sizing:border-box;border-top-width:clamp(2px, .4vw, 5px)}
+.audio-sheet {grid-template:100% / 100%}
+.audio-sheet img {display:block;width:89%;height:89%;object-fit:contain;pointer-events:none}
+.folder-lock {color:#4385ad;fill:currentColor;filter:drop-shadow(0 1px #fff9)}
+.folder-icon svg.folder-lock {width:38%;margin-top:10%;place-self:center}
+.rows .folder-icon svg.folder-lock {width:55%}
+.folder-prompt::backdrop {background:#13233b24}
+.folder-prompt .title {text-align:center;font-weight:600;background:linear-gradient(#fafafa,#bbb);padding:5px;border-bottom:1px solid #888}
+.folder-prompt form {padding:18px 16px 14px;display:grid;grid-template-columns:40px 1fr;gap:6px 12px;line-height:1.4}
+.folder-prompt input {display:block;width:100%;box-sizing:border-box;margin-top:12px;border:1px solid #999;background:white;color:#222;padding:4px;box-shadow:inset 0 1px 3px #0003}
+.folder-prompt [role=alert] {grid-column:2;color:#9c281f;min-height:17px;font-size:12px}
+.folder-prompt footer {grid-column:1/-1;display:flex;justify-content:flex-end;gap:9px}
+.folder-prompt button {padding:3px 13px;border:1px solid #888;border-radius:5px;background:linear-gradient(white,#eee 48%,#ddd 52%,white)}
+.folder-prompt button:last-child {border-color:#557ba7;background:linear-gradient(#e1f4ff,#8ebff5 48%,#69a8ea 52%,#c2eeff)}
+
+:is(.floor-files,.shelf) button[data-held=true] {filter:drop-shadow(0 2px 4px #226bd799);scale:1.04}
